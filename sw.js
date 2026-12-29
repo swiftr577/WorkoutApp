@@ -1,5 +1,5 @@
 // Keeps Repertoire working with no signal. Uses the newest version when online.
-const C = 'repertoire-3';
+const C = 'repertoire-6';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.add('./'))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
@@ -12,9 +12,11 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const c = await caches.open(C);
     try {
-      const r = await fetch(e.request, { signal: AbortSignal.timeout(4000) });
-      if (r.ok) c.put(e.request, r.clone());
-      return r;
+      // Read the whole file here, so a slow connection falls back to the saved copy instead of a blank page.
+      const r = await fetch(e.request, { signal: AbortSignal.timeout(4000), cache: 'no-cache' });
+      const out = new Response(await r.blob(), { status: r.status, headers: { 'content-type': r.headers.get('content-type') || '' } });
+      if (r.ok) await c.put(e.request, out.clone());
+      return out;
     } catch (err) {
       return (await c.match(e.request, { ignoreSearch: true })) || (await c.match('./')) || Response.error();
     }
