@@ -1,5 +1,5 @@
 // Keeps Repertoire working with no signal. Uses the newest version when online.
-const C = 'repertoire-17';
+const C = 'repertoire-18';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.add('./'))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => /^repertoire-\d+$/.test(n) && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

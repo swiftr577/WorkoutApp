@@ -1223,6 +1223,145 @@ N('crabtouch','Crab toe touch','reps','Core','core,triceps','glutes,shoulders',{
   k:(q=>[[q({}),.5,.05,'One hand and the opposite foot'],[P(0,38,-50,{h:[104,.97],g:{x:-56,y:4},f:[46,0,0],k:{x:30,y:92,r:-10}}),.5,.12,'Back down'],[q({}),.5,.05,'Other side'],[P(0,38,-50,{g:[104,.97],h:{x:-56,y:4},k:[46,0,0],f:{x:30,y:92,r:-10}}),.5,.12,'Back down']])(o=>P(0,38,-62,{h:{x:-54,y:4},g:{x:-54,y:4},f:[46,0,0],k:[46,0,0],...o})),
   c:['Sit, hands behind you, and lift your hips','Touch one hand to the opposite foot','Count both sides as one'],x:'Hips dropping to the floor. Rest, then lift them again.'}),
 ]})(),
+/* 8.2: more dumbbell moves */
+...(()=>{const N=(id,name,kind,area,m1,m2,o)=>M(id,name,'db',kind,{area,w:'dbn',n:2,m1:m1.split(','),m2:m2?m2.split(','):[],...o}),
+HH={u:-38,l:40},rack=[66,.27],knee={x:26,y:70,r:10},pl=o=>P(18,53,67,{h:{x:74,y:12},g:{x:74,y:12},f:[-83,60,0],k:[-83,60,0],n:-14,...o}),hang=P(-24,92,64,{h:[0,.97],n:-22}),rowed={h:[-40,.52]},
+bent=P(-22,92,64,{h:[0,.97],g:[0,.97],n:-22}),legs=(f,k)=>P(0,14,-90,{h:[182,.95],f,k}),in_={x:44,y:64,r:-40},out={x:92,y:22,r:-70};
+return[
+/* legs */
+N('dbfwdlunge','Dumbbell forward lunge','reps','Legs','quads,glutes','hamstrings,calves',{side:1,
+  k:two(st({}),P(62,61,4,{f:[104,0,0],k:[0,55,0]}),'Step forward and sink down','Push back to standing',1.1,1),
+  c:['Take a long step','Back knee stops just off the floor','Push off the front heel to come back'],x:'Weights swinging you forward. Slow the step down.'}),
+N('dbfrontsq','Dumbbell front squat','reps','Legs','quads,glutes','core,back',{
+  k:two(P(0,105,0,{h:rack}),P(-28,46,22,{h:[52,.27],n:-10}),'Sit down between your hips','Push the floor away',1.3,1),
+  c:['Rest one end of each weight on your shoulders','Elbows high, chest tall','Whole foot stays down'],x:'Elbows dropping and your back rounding. Go lighter and lift your elbows.'}),
+N('heelgob','Heels-up goblet squat','reps','Legs','quads','glutes,core',{w:'cup',arms:'two',n:1,dyn:()=>RC(-16,8,16,8,'gl',2),
+  k:two(st({h:gob(0),f:[0,20,0]}),P(-24,40,18,{h:gob(18),f:[0,20,0],n:-6}),'Sink straight down','Push up through your mid-foot',1.5,1),
+  c:['Put your heels on a thick book or a plate','Stay very upright','Let your knees travel forwards'],x:'Something that can slip under your heels. Test it first.'}),
+N('dbdead','Dumbbell deadlift','reps','Legs','glutes,hamstrings','quads,back,forearms',{
+  k:two(st({}),P(-32,60,58,{h:[-4,.97],n:-22}),'Hips back, bend your knees','Push the floor away and stand tall',1.3,1),
+  c:['Weights by your feet, back flat','Push with your legs, then your hips','Lower the same way'],x:'Back rounding at the bottom. Stand the weights on a step so they start higher.'}),
+N('stagrdl','Staggered deadlift','reps','Legs','hamstrings,glutes','lower back,forearms',{w:'dbp',side:1,
+  k:two(st({h:[7,.98],f:[4,0,0],k:[-26,30,0]}),P(-22,97,70,{h:[-6,.97],f:[4,0,0],k:[-26,34,0],n:-20}),'Push your hips back','Squeeze up to standing',1.5,1.1),
+  c:['Back toes level with your front heel','Almost all the weight on the front leg','Slide the weights down your front leg'],x:'Sharing the load between both legs. The back foot is only for balance.'}),
+N('dbslrdl','Dumbbell single-leg deadlift','reps','Legs','hamstrings,glutes','core,calves',{w:'dbp',side:1,
+  k:two(st({h:[4,.98],k:{x:0,y:8,r:0}}),P(-6,100,76,{h:[-3,.97],n:-24,k:{x:-98,y:112,r:82}}),'Tip forward, leg goes back','Return as one piece',1.6,1.3),
+  c:['Body and back leg move together','Keep both hips facing the floor','Touch a wall if you wobble'],x:'Opening the hip to the side. Point your back toes down.'}),
+N('dbgoodm','Goblet good morning','reps','Legs','hamstrings,lower back','glutes,core',{w:'cup',arms:'two',n:1,
+  k:two(st({h:gob(0)}),P(-24,96,62,{h:gob(62),n:-12}),'Push your hips back','Squeeze your glutes to stand',1.5,1),
+  c:['Hug one light dumbbell to your chest','Flat back, soft knees','Stop when you feel the back of your legs'],x:'Going heavy. This one works best light and slow.'}),
+N('dbslbridge','Weighted single-leg bridge','reps','Legs','glutes','hamstrings,core',{w:'hip',n:1,side:1,
+  k:two(P(10,14,-90,{h:{x:8,y:34},f:[46,0,0],k:{x:62,y:60,r:-30}}),P(2,45,-122,{h:{x:-6,y:62},f:[46,0,0],k:{x:44,y:98,r:-20},n:32}),'Drive up through one heel','Lower slowly',.9,1.3,.35),
+  c:['Rest the dumbbell on the working hip','Push through your heel','Keep both hips level'],x:'Hips tipping to one side. Go lighter or use both feet.'}),
+N('dblegcurl','Dumbbell leg curl','reps','Legs','hamstrings','calves,glutes',{w:'foot',n:1,dyn:J=>dbEnd(add(J.R.A,[-4,9])),ext:[-112,90,90],
+  k:two(P(0,13,90,{h:[112,.5],f:{x:-95,y:14,r:150},n:-4}),P(0,13,90,{h:[112,.5],f:{x:-58,y:55,r:60},n:-4}),'Curl your heels up','Lower slowly',1,1.7,.15),
+  c:['Lie face down, a light dumbbell held between your feet','Squeeze your feet together','Stop before your shins are upright'],x:'Going heavy or fast. If it slips it lands on you, so keep it light.'}),
+N('dbslcalf','Weighted single-leg calf raise','reps','Legs','calves','forearms',{arms:'one',n:1,side:1,ext:[-30,76,190],dyn:()=>RC(68,200,9,200,'gl',1),
+  k:two(st({g:{x:62,y:146},k:{x:-24,y:42,r:60}}),P(9,112,0,{f:[0,46,0],g:{x:62,y:152},k:{x:-15,y:48,r:60}}),'Rise onto your toes','Lower slowly',.8,1.5,.4),
+  c:['Weight in one hand, the other on a wall','Rise as high as you can','Lower for a slow count of three'],x:'Bouncing at the bottom. Pause before each rep.'}),
+N('dbwallsit','Weighted wall sit','time','Legs','quads','glutes,core',{w:'cup',arms:'two',n:1,ext:[-30,70,140],dyn:()=>RC(-26,150,9,150,'gl',1),
+  k:two(P(-2,58,0,{h:gob(0),f:[42,0,0]}),P(-2,57,0,{h:gob(0),f:[42,0,0]}),'Breathe in','Breathe out and hold',1.6,1.6,0),
+  c:['Back flat on the wall','Hold the weight close to your chest','Knees over your ankles'],x:'Holding your breath. Keep it slow and steady.'}),
+/* push */
+N('closefloor','Close-grip floor press','reps','Push','triceps,chest','shoulders',{
+  k:two(P(20,14,-90,{h:{u:176,l:181},f:[52,0,0]}),P(20,14,-90,{h:{u:86,l:178},f:[52,0,0]}),'Lower, elbows by your ribs','Press up',1.3,.9),
+  c:['Palms face each other','Keep the weights touching, or close','Elbows brush your sides'],x:'Elbows drifting wide. Tuck them in.'}),
+N('onefloor','One-arm floor press','reps','Push','chest,triceps','core,shoulders',{w:'dbp',arms:'one',n:1,side:1,
+  k:two(P(20,14,-90,{h:{u:176,l:181},g:{u:80,l:84},f:[52,0,0]}),P(20,14,-90,{h:{u:86,l:178},g:{u:80,l:84},f:[52,0,0]}),'Lower until your elbow touches','Press up',1.2,.9),
+  c:['Knees bent, feet flat','Do not let the weight roll you','Good when you only have one heavy dumbbell'],x:'Twisting towards the weight. Squeeze your stomach and glutes.'}),
+N('floorskull','Floor triceps extension','reps','Push','triceps','chest',{w:'dbp',
+  k:two(P(20,14,-90,{h:{u:186,l:182},f:[52,0,0]}),P(20,14,-90,{h:{u:192,l:294},f:[52,0,0]}),'Bend at the elbows','Straighten your arms',1.4,1),
+  c:['Lie on your back, no bench needed','Upper arms stay almost still','Lower the weights beside your ears'],x:'Going too heavy. Keep control near your head.'}),
+N('oneohtri','One-arm triceps extension','reps','Push','triceps','shoulders,core',{arms:'one',n:1,side:1,
+  k:two(st({h:{u:176,l:182},g:HH}),st({h:{u:170,l:312},g:HH}),'Lower behind your head','Straighten your arm',1.4,1),
+  c:['Elbow points up and stays there','Only the forearm moves','Use the other hand to steady your elbow'],x:'Leaning to the side. Stand tall and go lighter.'}),
+N('altpress','Alternating shoulder press','reps','Push','shoulders','triceps,core',{w:'dbh',view:'front',th:0,
+  k:(q=>[[q({}),.9,.1,'Press one side'],[q({h:[176,.98]}),1,.15,'Lower it'],[q({}),.9,.1,'Press the other side'],[q({g:[176,.98]}),1,.15,'Lower it']])(o=>P(0,105,0,{h:[122,.28],g:[122,.28],f:[15,0,0],...o})),
+  c:['One arm presses while the other waits','Count both sides as one','Stay tall, no side bending'],x:'Leaning away from the press. Brace your stomach.'}),
+N('aroundw','Around the world','reps','Push','shoulders','chest,back',{w:'dbp',view:'front',e:-1,
+  k:two(P(0,105,0,{h:[8,.98],f:[13,0,0]}),P(0,105,0,{h:[168,.97],f:[13,0,0]}),'Big arc out and overhead','Slow arc back down',1.7,1.8),
+  c:['Very light weights','Arms long with soft elbows','Palms turn up as you pass shoulder height'],x:'Shrugging. Keep your shoulders away from your ears, or stop lower.'}),
+N('cuban','Cuban press','reps','Push','shoulders','back,triceps',{w:'dbh',view:'front',th:2,
+  k:(q=>[[q({u:4,l:0}),1,.1,'Elbows up to shoulder height'],[q({u:82,l:4}),.9,.1,'Turn your hands up'],[q({u:92,l:176}),.9,.1,'Press overhead'],[q({u:170,l:180}),.9,.2,'Back down the same way'],[q({u:92,l:176}),.9,0,'Back down the same way'],[q({u:82,l:4}),.9,0,'Back down the same way']])(h=>P(0,105,0,{h,f:[14,0,0]})),
+  c:['Very light weights and no rush','Elbows stay level as your hands turn','Builds healthy, strong shoulders'],x:'Elbows dropping as you turn. Go lighter.'}),
+/* pull */
+N('freerow','One-arm row, no bench','reps','Pull','back','biceps,core',{arms:'one',n:1,side:1,
+  k:two(P(-16,86,58,{h:[0,.97],g:{x:36,y:70},f:[-58,30,0],k:[22,0,0],n:-18}),P(-16,87,57,{h:[-42,.54],g:{x:36,y:70},f:[-58,30,0],k:[22,0,0],n:-18}),'Pull towards your hip','Reach long at the bottom',.9,1.3),
+  c:['One foot forward, hand on that knee','Pull with the elbow, not the hand','Keep your back flat and shoulders level'],x:'Twisting to lift the weight. Go lighter and hold still.'}),
+N('altrow','Alternating row','reps','Pull','back','biceps,lower back,core',{th:0,
+  k:[[bent,.8,.1,'Row one side'],[{...bent,...rowed},.9,.15,'Lower it'],[bent,.8,.1,'Row the other side'],[{...bent,g:[-40,.52]},.9,.15,'Lower it']],
+  c:['Hinge with a flat back','One arm rows while the other hangs','Count both sides as one'],x:'Rocking your body. Only your arms should move.'}),
+N('floorpull','Floor pullover','reps','Pull','back','chest,triceps',{w:'cup',arms:'two',n:1,
+  k:two(P(20,14,-90,{h:[182,.95],b:182,f:[52,0,0]}),P(20,14,-90,{h:[252,.95],b:252,f:[52,0,0]}),'Reach back over your head','Pull it back above you',1.5,1.1),
+  c:['Lie on your back, hold one dumbbell in both hands','Keep a small bend in your elbows','Stop before it touches the floor'],x:'Lower back arching. Press it into the floor and reach less.'}),
+N('altcurl','Alternating curl','reps','Pull','biceps','forearms',{w:'dbp',th:0,
+  k:(d=>[[st({h:d,g:d}),.8,.05,'Curl one side'],[st({h:{u:4,l:142},g:d}),1,.1,'Lower slowly'],[st({h:d,g:d}),.8,.05,'Curl the other side'],[st({h:d,g:{u:4,l:142}}),1,.1,'Lower slowly']])({u:-2,l:4}),
+  c:['One arm at a time','Count both sides as one','Elbows stay at your sides'],x:'Leaning back to help. Stand tall.'}),
+N('dragcurl','Drag curl','reps','Pull','biceps','forearms',{w:'dbp',
+  k:two(st({h:{u:-4,l:4}}),st({h:{u:-44,l:122}}),'Drag the weights up your body','Lower slowly',1,1.6),
+  c:['Weights stay close to your body','Elbows move back as you lift','Stop at the bottom of your chest'],x:'Turning it into a normal curl. Push your elbows behind you.'}),
+N('spider','Spider curl','reps','Pull','biceps','forearms',{w:'dbp',ext:[-60,84,130],need:['bench'],
+  dyn:()=>LN([34,64],[60,0],'gs')+LN([12,42],[-8,0],'gs')+LN([-14,2],[70,2],'gs')+`<g transform="translate(2 -40) rotate(-45)"><rect x="-6" y="-5" width="88" height="10" rx="4" class="gp"/></g>`,
+  k:two(P(-14,60,45,{h:{u:0,l:2},f:[-52,34,0],n:-14}),P(-14,60,45,{h:{u:4,l:128},f:[-52,34,0],n:-14}),'Curl up, upper arms hang still','Lower slowly',1,1.6),
+  c:['Lie face down on a raised bench','Let your arms hang straight down','Only your forearms move'],x:'Elbows drifting back. Keep them pointing at the floor.'}),
+N('curlhold','Curl hold','time','Pull','biceps','forearms,core',{
+  k:two(st({h:{u:0,l:88}}),st({h:{u:0,l:91}}),'Breathe in','Breathe out and hold',1.6,1.6,0),
+  c:['Hold your elbows at a right angle','Wrists straight, shoulders down','Keep breathing'],x:'Leaning back as you tire. Stand tall or go lighter.'}),
+/* whole body */
+N('dbswing','Dumbbell swing','reps','Power','glutes,hamstrings','core,back',{w:'cup',arms:'two',n:1,snap:1,th:1,
+  k:[[P(-28,86,66,{h:[-40,.96],b:-52,n:-24}),.5,.04,'Snap your hips forward'],[P(3,105,-3,{h:[86,.97],b:88}),.58,.06,'Let it fall, then hinge']],
+  c:['Hold one end of the dumbbell with both hands','Power comes from your hips','Arms are just ropes'],x:'Squatting and lifting with your arms. Hinge, then snap.'}),
+N('dbcp','Dumbbell clean and press','reps','Power','shoulders,glutes','hamstrings,back,triceps,core',{snap:1,th:1,
+  k:[[P(-24,92,62,{h:[-2,.97],n:-22}),.5,.05,'Stand up fast, weights to shoulders'],[P(0,105,0,{h:rack}),.6,.15,'Press overhead'],[P(0,105,0,{h:[178,.98]}),.7,.2,'Back to your shoulders'],[P(0,105,0,{h:rack}),.7,.1,'Lower to your knees']],
+  c:['Start with the weights at your knees','Hips first, then press','Brace before every press'],x:'Arching your back to press. Squeeze your glutes or go lighter.'}),
+N('curlpress','Curl and press','reps','Power','biceps,shoulders','triceps,core',{th:1,
+  k:[[st({h:[2,.97]}),1,.05,'Curl to your shoulders'],[P(0,105,0,{h:rack}),.9,.1,'Press overhead'],[P(0,105,0,{h:[178,.98]}),.9,.15,'Back to your shoulders'],[P(0,105,0,{h:rack}),1.1,.05,'Lower slowly']],
+  c:['Curl, turn your hands, then press','Pause at your shoulders','Stay tall the whole time'],x:'Swinging the curl. If you need to swing, go lighter.'}),
+N('sqpress','Squat, curl, press','reps','Power','quads,glutes,shoulders','biceps,triceps,core',{th:0,
+  k:[[P(-30,46,30,{h:[-4,.97],n:-10}),1,.1,'Stand and curl'],[P(0,105,0,{h:rack}),.8,.1,'Press overhead'],[P(0,105,0,{h:[178,.98]}),.8,.15,'Back to your shoulders'],[P(0,105,0,{h:rack}),1.1,.05,'Lower into the squat']],
+  c:['Three moves joined into one','Finish each part before the next','Choose the weight you can press'],x:'Rushing it into a blur. Pause at your shoulders.'}),
+N('lungecurl','Lunge and curl','reps','Power','quads,glutes,biceps','hamstrings,core',{side:1,w:'dbp',
+  k:two(st({h:{u:-2,l:4}}),P(-42,61,4,{f:[0,0,0],k:[-104,55,0],h:{u:4,l:140}}),'Step back and curl','Stand up and lower the weights',1.3,1.3,.2),
+  c:['Step back into a lunge as you curl','Stand tall as the weights come down','Same leg each time, then swap'],x:'Wobbling. Set your feet hip width apart and slow down.'}),
+N('dlrow','Deadlift to row','reps','Power','back,hamstrings','glutes,biceps,lower back',{th:2,
+  k:[[st({}),1.2,.1,'Hips back, weights to your knees'],[hang,.7,.05,'Row to your hips'],[{...hang,...rowed},.8,.15,'Lower the weights'],[hang,1,.05,'Stand up tall']],
+  c:['Hinge first and hold it','Row without lifting your chest','Lower the weights before you stand'],x:'Standing up as you row. Finish the row, then stand.'}),
+N('pushrow','Push-up and row','reps','Core','chest,back,core','triceps,shoulders',{w:'dbn',adv:1,th:0,
+  k:[[pl({}),1,.05,'Lower your chest'],[P(25,28,82,{h:{x:74,y:12},g:{x:74,y:12},f:[-83,60,0],k:[-83,60,0],n:-16}),.8,0,'Push up'],[pl({}),.8,.05,'Row one side'],[pl({h:[-40,.54]}),.8,.15,'Place it down'],[pl({}),.8,.05,'Row the other side'],[pl({g:[-40,.54]}),.8,.15,'Place it down']],
+  c:['Use dumbbells with flat sides, so they cannot roll','One push-up, then one row each side','Feet wide to stay steady'],x:'Hips twisting as you row. Go lighter and squeeze your glutes.'}),
+N('devil','Devil press','reps','Power','glutes,shoulders,chest','hamstrings,core,triceps',{adv:1,snap:1,th:0,
+  k:(D=>[[P(62,105,0,{h:[178,.98],f:[62,0,0]}),.8,.15,'Weights down to the floor'],[P(40,50,90,{h:{x:78,y:12},f:[46,30,0],n:-20}),.35,.05,'Jump your feet back'],[D,.5,0,'Chest down'],[P(25,28,82,{h:{x:74,y:12},f:[-83,60,0],n:-16}),.5,.05,'Push up'],[D,.35,0,'Jump your feet in'],[P(40,50,90,{h:{x:78,y:12},f:[46,30,0],n:-20}),.45,0,'Swing them back, then overhead'],[P(36,80,66,{h:[-36,.97],f:[62,0,0],n:-22}),.6,.02,'Snap up and overhead']])(P(18,53,67,{h:{x:74,y:12},f:[-83,60,0],n:-14})),
+  c:['A burpee on the dumbbells, then swing them overhead','Hips drive the weights up','Learn the clean and the swing first'],x:'Pulling them up with your back. Go light and use your hips.'}),
+/* core and carries */
+N('dbsidebend','Weighted side bend','reps','Core','core','forearms',{view:'front',arms:'one',n:1,side:1,
+  k:two(P(0,105,-4,{h:[2,.97],g:{u:42,l:-35},f:[13,0,0]}),P(-3,105,20,{h:[2,.97],g:{u:42,l:-35},f:[13,0,0]}),'Lower towards the weight','Pull yourself upright',1.4,1.1),
+  c:['One weight, the other hand on your hip','Slide the weight down your leg','Bend to the side only'],x:'A weight in both hands. They cancel each other out.'}),
+N('dbdeadbug','Weighted dead bug','reps','Core','core','shoulders,quads',{w:'dbp',th:0,
+  k:[[legs(in_,in_),.9,.15,'Reach one leg out'],[legs(out,in_),.9,.15,'Bring it back'],[legs(in_,in_),.9,.15,'Now the other leg'],[legs(in_,out),.9,.15,'Bring it back']],
+  c:['Hold light weights straight above your shoulders','Press your lower back into the floor','Count both sides as one'],x:'Back arching. Keep the moving leg higher.'}),
+N('presslower','Press and leg lower','reps','Core','core','shoulders,quads',{w:'dbp',
+  k:two(legs({x:22,y:108,r:-15}),legs({x:92,y:36,r:-65}),'Lower your legs slowly','Lift them back up',1.8,1.2),
+  c:['Hold the weights still above your chest','Lower back stays glued down','Bend your knees to make it easier'],x:'Back lifting off the floor. Stop higher.'}),
+N('dbcrunch','Weighted crunch','reps','Core','core','',{w:'dbp',arms:'two',n:1,
+  k:two(P(0,14,-88,{h:[137,.31],f:[44,0,0]}),P(0,14,-78,{c:26,h:[120,.31],f:[44,0,0]}),'Curl your shoulders up','Lower slowly',.9,1.2,.3),
+  c:['Hug the weight to your chest','Curl your ribs towards your hips','Lower back stays down'],x:'Pulling with your neck. Look at the ceiling.'}),
+N('suitcase','Suitcase march','time','Core','core,forearms','glutes,shoulders',{arms:'one',n:1,side:1,th:0,
+  k:(o=>[[st({...o,f:[0,0,0],k:[0,0,0]}),.5,.05,'March tall, no leaning'],[st({...o,f:knee,k:[0,0,0]}),.5,.15,'March tall, no leaning'],[st({...o,f:[0,0,0],k:[0,0,0]}),.5,.05,'Slow, steady knees'],[st({...o,f:[0,0,0],k:knee}),.5,.15,'Slow, steady knees']])({g:HH}),
+  c:['One heavy weight by your side','March slowly on the spot','Stay upright, as if the weight was not there'],x:'Leaning away from the weight. Go lighter and stand tall.'}),
+N('ohmarch','Overhead march','time','Core','shoulders,core','triceps,glutes',{th:0,
+  k:(o=>[[st({...o,f:[0,0,0],k:[0,0,0]}),.5,.05,'Arms long, ribs down'],[st({...o,f:knee,k:[0,0,0]}),.5,.15,'Arms long, ribs down'],[st({...o,f:[0,0,0],k:[0,0,0]}),.5,.05,'Slow, steady knees'],[st({...o,f:[0,0,0],k:knee}),.5,.15,'Slow, steady knees']])({h:[178,.98]}),
+  c:['Press the weights up and keep them there','March slowly on the spot','Biceps by your ears'],x:'Back arching. Pull your ribs down or go lighter.'}),
+/* with the ball */
+N('ballskull','Ball triceps extension','reps','Push','triceps','core,glutes',{w:'dbp',ball:1,need:['ball'],
+  k:two(P(24,72,-90,{h:{u:186,l:182},f:[64,0,0],bx:-34,by:32}),P(24,72,-90,{h:{u:192,l:296},f:[64,0,0],bx:-34,by:32}),'Bend at the elbows','Straighten your arms',1.4,1),
+  c:['Head and shoulders on the ball, hips up','Upper arms stay almost still','Lower the weights beside your ears'],x:'Hips sinking. Squeeze your glutes the whole time.'}),
+N('ballpull','Ball pullover','reps','Pull','back','chest,core,glutes',{w:'cup',arms:'two',n:1,ball:1,need:['ball'],
+  k:two(P(24,72,-90,{h:[182,.95],b:182,f:[64,0,0],bx:-34,by:32}),P(24,72,-90,{h:[254,.95],b:254,f:[64,0,0],bx:-34,by:32}),'Reach back over your head','Pull it back above you',1.5,1.1),
+  c:['Head and shoulders on the ball, hips up','One dumbbell in both hands','Keep a small bend in your elbows'],x:'Ribs flaring as you reach. Shorten the move.'}),
+N('ballohp','Ball shoulder press','reps','Push','shoulders','core,triceps',{ball:1,need:['ball'],
+  k:two(P(0,72,0,{h:rack,f:[44,0,0],bx:-2,by:32}),P(0,72,0,{h:[178,.98],f:[44,0,0],bx:-2,by:32}),'Press overhead','Lower to your shoulders',1.1,1.4),
+  c:['Sit tall on the ball, feet wide','Brace before you press','Go lighter than your standing press'],x:'Leaning back on the ball. Stop, sit tall and go lighter.'}),
+]})(),
 ];
 /* equipment each move needs, on top of its main type */
 const EXTRA={split:['bench'],thrust:['bench'],bench:['bench'],incline:['bench'],skull:['bench'],onerow:['bench'],pullover:['bench'],stepup:['box'],preacher:['bench'],inccurl:['bench'],incrow:['bench'],dip:['bench']};
@@ -1746,7 +1885,7 @@ async function poseLib(){if(LM)return LM;const m=await import(MPV+'/vision_bundl
 const ang=(a,b,c)=>{const x=a[0]-b[0],y=a[1]-b[1],u=c[0]-b[0],w=c[1]-b[1];return Math.acos(clamp((x*u+y*w)/((Math.hypot(x,y)*Math.hypot(u,w))||1),-1,1))/RAD};
 const SIG={knee:j=>ang(j.H,j.K,j.A),hip:j=>ang(j.S,j.H,j.K),elbow:j=>ang(j.S,j.E,j.W),shoulder:j=>ang(j.H,j.S,j.E)};
 const lean=j=>Math.abs(Math.atan2(j.S[0]-j.H[0],j.S[1]-j.H[1])/RAD);
-const LOWST=['highpull','kbdead','swing','clean','cleanpress','snatch','thruster','deadlift'],CHEST=['splitsq','goblet','dbgoblet','racksquat','bbsquat','lunge','split'];
+const LOWST=['dbdead','dbcp','dbswing','highpull','kbdead','swing','clean','cleanpress','snatch','thruster','deadlift'],CHEST=['dbfrontsq','heelgob','dbfwdlunge','splitsq','goblet','dbgoblet','racksquat','bbsquat','lunge','split'];
 /* what the camera should watch for each move, measured from the app's own figure */
 function formRef(e){const b=BASE.find(x=>x.id===(e.base||e.id));if(b._f!==undefined)return b._f;b._f=null;if(b.kind!=='reps'||b.cyc||['getup','cleanpress','calf','windmill','clean','burpee'].includes(b.id))return null;
   const T=timeline(b).T,n=80,J=Array.from({length:n},(_,i)=>{const q=joints(b,poseAt(b,T*i/n).p);return q.R});let best=null;
@@ -1993,6 +2132,29 @@ PROG.push({id:'bw8',name:'Eight weeks, no equipment',d:'Three bodyweight session
    {name:'Push and squat',blocks:[S(['incpush','kneepush','pushup','slowpush'][p],s,p>2?r-3:r,0,R),S(['asquat','bwsumo','bwrevlunge','bwsplit'][p],s,p<2?r+4:r,0,R),SS(s,45,['superpull',8+w],[['highplank','plank','planksaw','updown'][p],p>2?6:20+w*4])]},
    {name:'Hinge and core',blocks:[S(['goodmorn','bridgemarch','slreach','hamwalk'][p],s,p>2?6:r+(p<2?4:0),0,R),S('doorrow',s,r,0,R),SS(s,45,[['bwcalf','bwcalf','slcalf','slcalf'][p],p<2?15:10],[['crunch','sidedip','seattuck','tuckup'][p],8+(w%2)*2])]},
    {name:'Full body circuit',blocks:[SS(s,75,[['asquat','sqcalf','bwlat','kneedrive'][p],p<2?12:8],[['wallpush','incpush','kneepush','pushup'][p],r],['superman',10],[['march','stclimb','stclimb','skipping'][p],30],['bridgehold',20+w*3])]}][i]}});
+/* 8.2: more dumbbell moves */
+Object.assign(LW,{dbfwdlunge:8,dbfrontsq:8,heelgob:10,dbdead:14,stagrdl:10,dbslrdl:6,dbgoodm:6,dbslbridge:10,dblegcurl:4,dbslcalf:8,dbwallsit:10,closefloor:8,onefloor:10,floorskull:4,oneohtri:4,altpress:6,aroundw:2,cuban:2,freerow:10,altrow:10,floorpull:8,altcurl:6,dragcurl:6,spider:4,curlhold:6,dbswing:12,dbcp:6,curlpress:6,sqpress:6,lungecurl:6,dlrow:10,pushrow:6,devil:6,dbsidebend:8,dbdeadbug:3,presslower:4,dbcrunch:5,suitcase:14,ohmarch:5,ballskull:4,ballpull:8,ballohp:5});
+Object.assign(GV,{dbfwdlunge:8,dbslrdl:8,stagrdl:8,dbslbridge:8,dblegcurl:10,dbslcalf:10,dbwallsit:30,aroundw:10,cuban:8,altpress:8,altrow:8,altcurl:8,curlhold:20,dbswing:15,dbcp:6,curlpress:8,sqpress:8,lungecurl:6,dlrow:8,pushrow:5,devil:5,dbdeadbug:8,presslower:8,dbcrunch:12,suitcase:30,ohmarch:30,ballohp:8});
+['dbfwdlunge bwlunge bwrevlunge bwsplit lunge splitsq split kblunge lungecurl','dbfrontsq heelgob goblet dbgoblet dbsquat asquat racksquat sumo bwsumo sqpulse','dbdead stagrdl dbslrdl dbgoodm rdl slrdl kbdead goodmorn slreach dlrow','dbslbridge dbbridge slbridge bridgemarch thrust','dbslcalf calf slcalf bwcalf','dbwallsit wallsit wallsit1','closefloor onefloor floor kbfloor bench ballpress','floorskull oneohtri ohtri skull ballskull tricepst','altpress ballohp press kbpress arnold zpress hkpress pushpress kbpushpress pikepush','aroundw lateral front cuban uprow','freerow altrow row onerow kbrow renegade incrow dlrow','floorpull pullover ballpull','altcurl dragcurl spider curlhold curl hammer conc preacher ballpreach revcurl inccurl','dbswing swing kb1swing highpull','dbcp dbclean cleanpress','curlpress sqpress thruster dbcp','pushrow renegade','devil burpee dbsnatch','dbdeadbug deadbug','presslower leglower','dbcrunch crunch situp bwsitup','suitcase dbcarry carry ohmarch'].forEach(x=>TWIN.push(x.split(' ')));
+Object.entries({Knee:'dbfwdlunge dbfrontsq heelgob dbdead dbwallsit sqpress lungecurl devil dblegcurl',
+ 'Lower back':'dbfrontsq dbdead stagrdl dbslrdl dbgoodm freerow altrow dbswing dbcp sqpress dlrow pushrow devil dbsidebend presslower dbcrunch ohmarch suitcase ballohp',
+ Shoulder:'closefloor onefloor floorskull oneohtri altpress aroundw cuban floorpull dbswing dbcp curlpress sqpress pushrow devil presslower dbdeadbug ohmarch ballskull ballpull ballohp',
+ Elbow:'closefloor onefloor floorskull oneohtri altpress cuban altcurl dragcurl spider curlhold dbcp curlpress sqpress lungecurl pushrow devil ballskull ballohp',
+ Wrist:'dbfrontsq heelgob oneohtri cuban dbcp curlpress sqpress pushrow devil curlhold',
+ Hip:'dbfwdlunge dbfrontsq heelgob dbdead stagrdl dbslrdl dbswing dbcp sqpress lungecurl dlrow devil presslower',
+ 'Ankle or foot':'dbfwdlunge dbslrdl dbslcalf lungecurl devil suitcase ohmarch heelgob stagrdl'}).forEach(([k,v])=>{HURT[k]+=' '+v;v.split(' ').forEach(x=>HSET[k].add(x))});
+const addL=(k,m,...x)=>LIBS[k][m].push(...x);
+addL('fu',15,['Squat, curl, press','sqpress:8+altrow:8+dbcrunch:12/40']);
+addL('fu',30,['Dumbbell flow','dlrow:8/75;sqpress:8/75;closefloor:10+dbswing:15/60'],['One dumbbell only','freerow:10/60;onefloor:10/60;heelgob:12/60;suitcase:30+dbcrunch:12/45']);
+addL('fu',45,['Strong all over','dbdead:8/90;closefloor:10/75;dbfrontsq:8/90;altrow:8/75;altpress:8/60;dbsidebend:12+dbdeadbug:8/45']);
+addL('up',15,['Arms, no bench','altcurl:8+floorskull:10+curlhold:20/40']);
+addL('up',30,['Floor press and pullover','closefloor:10/75;freerow:10/60;floorpull:10+altpress:8/60;dragcurl:10+oneohtri:10/45'],['Healthy shoulders','altpress:8/60;altrow:8/60;cuban:8+aroundw:10/45;floorpull:10/45']);
+addL('up',45,['Arms and shoulders','altpress:8/75;closefloor:10/75;altrow:8/60;cuban:8+lateral:10/45;altcurl:8+floorskull:10/45;dragcurl:10+oneohtri:10/45']);
+addL('lo',15,['Hamstrings and calves','stagrdl:8/45;dblegcurl:12+dbslcalf:10/35']);
+addL('lo',30,['Hinge and bridge','dbdead:10/75;stagrdl:8/60;dbslbridge:8/45;dbslcalf:10+dbwallsit:30/45'],['Quads and glutes','dbfrontsq:8/75;dbfwdlunge:8/75;heelgob:12/60;dbslbridge:8/45']);
+addL('lo',45,['Every leg muscle','dbfrontsq:8/90;dbdead:8/90;dbfwdlunge:8/75;dblegcurl:10+dbslbridge:8/60;dbslcalf:10+dbwallsit:30/45']);
+addL('cf',15,['Swing, press, sit up','A12|dbswing:15+curlpress:8+situp:10']);
+addL('cf',30,['Dumbbell grinder','dbdead:8/90;A15|dbcp:6+dbfwdlunge:8+dbswing:15'],['Devil in the detail','sqpress:6/90;A14|devil:4+dbswing:12+altrow:8']);
 function libW(k,m,i){if(k==='re')return{id:uid(),...clone(READY[i])};const[name,spec,belt]=LIBS[k][m][i],blocks=spec.split(';').map(p=>{let f=null,q=/^([AEF])(\d+)\|/.exec(p);if(q){f=[{A:'amrap',E:'emom',F:'time'}[q[1]],+q[2]];p=p.slice(q[0].length)}const[a,r]=p.split('/'),items=a.split('+').map(x=>{const[ex,v]=x.split(':');const e=EX(ex),hv=!f&&+v<=6&&e.eq==='db'&&!e.side;return{ex,v:+v,w:hv?Math.round((LW[ex]||0)*.65)*2:k==='bg'&&{dbgoblet:8,floor:8,row:8,press:5,rdl:8}[ex]||LW[ex]||0}});return{sets:f&&f[0]==='time'?f[1]:f||a.includes('savasana')?1:3,rest:+(r||0),items,...(f?{fmt:f[0],...(f[0]!=='time'?{mins:f[1]}:{})}:{})}});
   if(!belt)return fitW({id:uid(),name,d:'',blocks,...(k==='qk'?{q:1}:{})},m);const t=DB.set,a=t.warm,b=t.cool;t.warm=t.cool=false;try{return fitW({id:uid(),name,d:'',belt,blocks},m)}finally{t.warm=a;t.cool=b}}
 /* bring a library workout to its length, whatever the warm-up settings */
@@ -2252,7 +2414,7 @@ const A={
   saveRoot();save();if(bad!==wrBad&&d.m!=='rep'){ROOT.people.forEach(p=>{if(!raw.some(q=>q[0]===pkey(p.id)))try{localStorage.removeItem(pkey(p.id))}catch(e){}});ROOT=JSON.parse(R1);DB=JSON.parse(D1);raw.forEach(([k,v])=>v&&wr(k,v));save();saveRoot();sheet=null;draw();fullAt=0;toast('Not enough space for this backup, so nothing was changed.');return}theme();sheet=null;draw();toast('Backup restored')},
  wipe:()=>ask(`Erase everything for ${me().name}?`,'Workouts, history, goals, photos and settings go for good. Other people are not touched. Back up first if you might want them.','Erase everything',()=>{phWipe(ROOT.cur);DB=fresh();save();theme();pages=[];draw();toast('Erased')})
 };
-const VER='8.1';
+const VER='8.2';
 /* any failure shows on screen instead of looking like a dead button */
 const oops=e=>{try{toast(`Something went wrong: ${String(e&&e.message||e).slice(0,140)}`);clearTimeout(tT);tT=setTimeout(()=>$('.toast')?.remove(),9000)}catch(_){}};
 addEventListener('unhandledrejection',e=>{if(e.reason&&e.reason.name!=='AbortError')oops(e.reason)});
