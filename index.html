@@ -1006,6 +1006,223 @@ Zs('groinst','Inner thigh stretch',{view:'front',side:1,m1:['hamstrings'],m2:['g
   k:H2(P(30,66,8,{h:{u:24,l:-30},f:[58,0,0]}),P(34,60,10,{h:{u:24,l:-30},f:[58,0,0]}),'Breathe out, sit a little lower'),
   c:['Stand with your feet wide','Bend one knee and sit towards that side','Other leg stays straight, foot flat'],x:'Bent knee falling inwards. Keep it over your toes.'}),
 ]})(),
+/* 8.1: bodyweight library, no equipment */
+...(()=>{const N=(id,name,kind,area,m1,m2,o)=>M(id,name,'bw',kind,{area,m1:m1.split(','),m2:m2?m2.split(','):[],...o}),
+HH={u:-38,l:40},FH={u:42,l:-35},HB=t=>[204-t,.45],kn={x:-47,y:9,r:155},flat={x:97,y:9,r:-78},prone={x:-96,y:9,r:158},hands={x:78,y:4},
+top=o=>P(22,49,70,{h:hands,g:hands,f:[-83,60,0],k:[-83,60,0],n:-12,...o}),low=P(27,22,86,{h:hands,f:[-83,60,0],n:-16}),fore=P(27,31,81,{h:{u:0,l:90},f:[-83,60,0],n:-8}),pike=P(-6,84,112,{h:hands,f:[-83,50,0],n:-10}),
+br=o=>P(2,45,-122,{h:{u:74,l:80},f:[46,0,0],k:[46,0,0],n:32,...o}),sq=P(-30,46,26,{h:[86,.97]}),wall=(x,h=200)=>()=>RC(x,h,9,h,'gl',1),
+hold=(a,b,l1='Breathe in',l2='Breathe out and hold')=>two(a,b,l1,l2,1.6,1.6,0),sup=o=>P(0,14,-90,{h:{u:80,l:84},...o});
+return[
+/* legs */
+N('bwlunge','Forward lunge','reps','Legs','quads,glutes','hamstrings,calves',{side:1,
+  k:two(st({h:HH}),P(62,61,4,{h:HH,f:[104,0,0],k:[0,55,0]}),'Step forward and sink down','Push back to standing',1.1,1),
+  c:['Take a long step','Back knee stops just off the floor','Push off the front heel to come back'],x:'Front knee falling inwards. Point it over your toes.'}),
+N('bwrevlunge','Bodyweight reverse lunge','reps','Legs','quads,glutes','hamstrings',{side:1,
+  k:two(st({h:HH}),P(-42,61,4,{h:HH,f:[0,0,0],k:[-104,55,0]}),'Step back and sink down','Drive up through the front heel',1.1,1),
+  c:['Step back, not down','Front foot stays flat','Stand all the way up each time'],x:'Pushing off the back foot. Let the front leg do the work.'}),
+N('bwsplit','Bodyweight split squat','reps','Legs','quads,glutes','hamstrings',{side:1,
+  k:two(P(-30,90,3,{h:HH,f:[12,0,0],k:[-92,44,0]}),P(-30,61,4,{h:HH,f:[12,0,0],k:[-92,55,0]}),'Lower straight down','Push through the front heel',1.4,1),
+  c:['Feet stay where they are','Lower straight down, like a lift','Hold a wall if you wobble'],x:'Feet in one line. Set them hip width apart.'}),
+N('kneedrive','Lunge to knee drive','reps','Power','glutes,quads','core,calves',{side:1,snap:1,th:1,
+  k:two(P(-42,61,8,{f:[0,0,0],k:[-104,55,0],h:{u:-36,l:50},g:{u:40,l:120}}),P(0,107,0,{f:[0,12,0],k:{x:26,y:72,r:10},h:{u:40,l:120},g:{u:-36,l:50}}),'Drive the back knee up','Step straight back down',.55,.6,.12),
+  c:['Start in a lunge, one foot behind','Drive the back knee to hip height','Stay on the same side, then swap'],x:'Rushing the step back. Land softly, then drive.'}),
+N('bwsumo','Bodyweight sumo squat','reps','Legs','glutes,quads','hamstrings',{view:'front',
+  k:two(P(0,101,0,{h:FH,f:[36,0,0]}),P(0,60,0,{h:FH,f:[36,0,0]}),'Sit straight down','Drive up and squeeze',1.3,1),
+  c:['Feet wide, toes turned out','Knees follow your toes','Keep your chest tall'],x:'Knees falling in. Push them out as you go down.'}),
+N('bwlat','Bodyweight side lunge','reps','Legs','quads,glutes','hamstrings',{side:1,view:'front',
+  k:two(P(0,97,0,{h:FH,f:[46,0,0],k:[46,0,0]}),P(36,64,9,{h:FH,f:[46,0,0],k:[46,0,0]}),'Sit back over one foot','Push back to the middle',1.2,1),
+  c:['Feet wide, toes forward','Bend one knee, keep the other leg long','Both feet stay flat'],x:'Heel lifting. Sit your hips further back.'}),
+N('cossack','Cossack squat','reps','Legs','quads,glutes','hamstrings',{side:1,view:'front',adv:1,
+  k:two(P(0,88,0,{h:FH,f:[62,0,0],k:[62,0,0]}),P(40,42,12,{h:FH,f:[62,0,0],k:[62,0,0]}),'Sink right down over one foot','Push back to the middle',1.5,1.2,.3),
+  c:['Very wide feet','Sink as low as your heel stays down','The other leg stays straight'],x:'Forcing the depth. Get steady with side lunges first.'}),
+N('sqpulse','Squat pulses','reps','Legs','quads,glutes','core',{
+  k:two(P(-30,46,26,{h:[86,.97]}),P(-29,62,22,{h:[86,.97]}),'Up a little','Back down',.5,.5,.06),
+  c:['Get low and stay there','Small moves, no bouncing','Weight in your whole foot'],x:'Creeping up as you tire. Stop when you cannot stay low.'}),
+N('sqhold','Squat hold','time','Legs','quads,glutes','core',{
+  k:hold(P(-30,52,24,{h:[86,.97]}),P(-30,50,25,{h:[86,.97]})),
+  c:['Sit as if on a low chair','Arms out in front for balance','Keep breathing'],x:'Knees falling in. Press them gently outwards.'}),
+N('sqcalf','Squat to heel raise','reps','Legs','quads,glutes,calves','core',{th:1,
+  k:two(sq,P(9,112,0,{f:[0,46,0],h:[172,.97]}),'Stand and rise onto your toes','Sink into the next squat',1,1.1,.15),
+  c:['Squat, then stand tall','Finish high on your toes, arms up','Lower your heels before the next squat'],x:'Tipping forward at the top. Look at one spot on the wall.'}),
+N('pistol','Pistol squat','reps','Legs','quads,glutes','hamstrings,core',{side:1,adv:1,
+  k:two(st({k:{x:36,y:26,r:-15},h:[62,.97]}),P(-27,42,36,{f:[0,0,0],k:{x:62,y:30,r:-25},h:[92,.97],n:-8}),'Sit down on one leg','Stand back up',1.7,1.3,.2),
+  c:['One leg out in front, off the floor','Sit back slowly with control','Hold a door frame, or sit to a chair, to learn it'],x:'Dropping the last bit. Only go as low as you can control.'}),
+N('slreach','Single-leg reach','reps','Legs','hamstrings,glutes','core,lower back',{side:1,
+  k:two(st({h:[4,.97],k:{x:-10,y:14,r:20}}),P(-8,99,78,{f:[0,0,0],k:{x:-102,y:106,r:95},h:[14,.97],n:-10}),'Tip forward, leg goes back','Stand tall and squeeze',1.4,1.1,.2),
+  c:['Soft knee on the standing leg','Chest and back leg move together, like a seesaw','Reach towards the floor'],x:'Hip opening out to the side. Point your back toes at the floor.'}),
+N('goodmorn','Bodyweight good morning','reps','Legs','hamstrings,lower back','glutes',{
+  k:two(st({h:HB(0)}),P(-24,96,70,{h:HB(70),n:-12}),'Push your hips back','Squeeze your glutes to stand',1.4,1),
+  c:['Hands lightly behind your head','Flat back, soft knees','Stop when you feel the back of your legs'],x:'Rounding your back. Do not go as low.'}),
+N('bwcalf','Bodyweight calf raise','reps','Legs','calves','',{
+  k:two(st({h:[6,.97]}),P(9,112,0,{f:[0,46,0],h:[6,.97]}),'Rise onto your toes','Lower slowly',.8,1.4,.4),
+  c:['Press through the big toe','Pause at the top','Stand on a step for more range'],x:'Bouncing. The slow lowering does the work.'}),
+N('slcalf','Single-leg calf raise','reps','Legs','calves','',{side:1,ext:[-30,76,190],dyn:wall(68),
+  k:two(st({h:{x:62,y:146},k:{x:-24,y:42,r:60}}),P(9,112,0,{f:[0,46,0],h:{x:62,y:152},k:{x:-15,y:48,r:60}}),'Rise onto your toes','Lower slowly',.8,1.5,.4),
+  c:['One hand on a wall for balance','Rise as high as you can','Lower for a slow count of three'],x:'Leaning on the wall. It is only there for balance.'}),
+N('toeraise','Toe raises','reps','Legs','calves','',{ext:[-36,40,190],dyn:wall(-35),
+  k:two(P(-8,103,-2,{f:{x:10,y:8,r:0},h:[2,.97]}),P(-8,103,-2,{f:{x:10,y:9,r:-28},h:[2,.97]}),'Pull your toes up','Lower slowly',.6,1.1,.35),
+  c:['Lean your back on a wall, feet a step out','Heels stay down, toes come up','Works your shins, good for runners'],x:'Bending your knees to help. Keep your legs straight.'}),
+N('wallsit1','One-leg wall sit','time','Legs','quads','glutes,core',{side:1,adv:1,ext:[-30,100,140],dyn:()=>RC(-26,150,9,150,'gl',1),
+  k:hold(P(-2,58,0,{h:{u:20,l:70},f:[42,0,0],k:{x:86,y:54,r:-60}}),P(-2,57,0,{h:{u:20,l:70},f:[42,0,0],k:{x:87,y:57,r:-60}})),
+  c:['Get into a normal wall sit first','Then lift one foot and straighten that leg','Keep your hips level'],x:'Sliding down. Put the foot back on the floor and rest.'}),
+N('nordic','Nordic curl','reps','Legs','hamstrings','glutes,core',{adv:1,ext:[-80,90,140],dyn:()=>RC(-78,38,30,16,'gp',5),
+  k:two(P(0,58,0,{f:{x:-48,y:9,r:155},h:[40,.6]}),P(36,42,48,{f:{x:-48,y:9,r:155},h:[46,.62],n:-8}),'Lower as slowly as you can','Push off the floor to come back',2.6,1.4),
+  c:['Hook your feet under something heavy that will not move','Kneel on something soft','Straight line from knees to head'],x:'Bending at the hips. Stay straight, and go only as far as you can control.'}),
+N('kneelback','Kneeling lean back','reps','Legs','quads','core,glutes',{
+  k:two(P(0,58,0,{f:{x:-48,y:9,r:155},h:[88,.9]}),P(-25,51,-30,{f:{x:-48,y:9,r:155},h:[72,.9],n:10}),'Lean back from your knees','Pull yourself upright',1.6,1.3),
+  c:['Kneel on something soft','Squeeze your glutes, hips stay open','Straight line from knees to head'],x:'Sitting your hips back. Lean less and keep them forward.'}),
+N('bridgehold','Glute bridge hold','time','Legs','glutes','hamstrings,core',{
+  k:hold(br({}),P(2,43,-120,{h:{u:74,l:80},f:[46,0,0],n:30})),
+  c:['Push through your heels','Straight line from knees to shoulders','Squeeze your glutes the whole time'],x:'Feeling it in your back. Lower your hips a little.'}),
+N('hamwalk','Hamstring walk-out','reps','Legs','hamstrings,glutes','core',{th:3,
+  k:[[br({}),.5,.1,'Walk your heels out'],[P(2,42,-119,{h:{u:76,l:82},f:[68,0,0],k:[46,0,0],n:29}),.5,0,'Walk your heels out'],[P(2,38,-115,{h:{u:78,l:83},f:[68,0,0],k:[80,0,0],n:25}),.6,.2,'Now walk them back in'],[P(2,42,-119,{h:{u:76,l:82},f:[68,0,0],k:[46,0,0],n:29}),.5,0,'Hips stay up']],
+  c:['Start in a glute bridge','Take small steps out, then back','Keep your hips off the floor'],x:'Hips dropping as your feet go out. Take shorter steps.'}),
+N('kneelift','Kneeling leg lift','reps','Legs','glutes','hamstrings,lower back,core',{side:1,
+  k:two(P(0,58,86,{h:{x:62,y:4},f:{x:-90,y:18,r:80},k:kn,n:-10}),P(0,58,86,{h:{x:62,y:4},f:{x:-95,y:72,r:98},k:kn,n:-10}),'Lift your straight leg','Tap your toes down',.9,1,.25),
+  c:['On hands and knees, one leg long behind you','Lift to hip height','Keep your stomach tight'],x:'Arching your back to lift higher. Stop at hip height.'}),
+N('legback','Standing leg kickback','reps','Legs','glutes','hamstrings',{side:1,ext:[-60,76,190],dyn:wall(68),
+  k:two(P(0,105,3,{h:{x:62,y:146},f:{x:-2,y:9,r:6},k:[0,0,0]}),P(4,105,13,{h:{x:62,y:140},f:{x:-52,y:30,r:42},k:[0,0,0]}),'Push your leg back','Return slowly',.9,1.1,.3),
+  c:['Hands on a wall or chair','Squeeze your glute to move the leg','Small and slow beats high and fast'],x:'Leaning forward to kick higher. Stay tall.'}),
+N('legside','Standing side leg raise','reps','Legs','glutes','core',{side:1,view:'front',
+  k:two(P(0,105,0,{h:FH,f:{x:12,y:10,r:0},k:{x:-9,y:8,r:0}}),P(-4,105,-4,{h:FH,f:{x:62,y:27,r:0},k:{x:-9,y:8,r:0}}),'Lift your leg to the side','Lower slowly',.9,1.1,.25),
+  c:['Stand tall, hold a wall if you need to','Toes point forwards','Lead with your heel'],x:'Tipping your body sideways. Lift less and stay upright.'}),
+/* push */
+N('wallpush','Wall push-up','reps','Push','chest,triceps','shoulders',{ext:[-34,88,190],dyn:wall(78),
+  k:two(P(0,103,12,{h:{x:72,y:150},f:[-20,8,0]}),P(20,96,24,{h:{x:72,y:150},f:[-20,26,0]}),'Lean in to the wall','Push away',1.2,.9),
+  c:['Hands on a wall at chest height','Body in one straight line','Step your feet back to make it harder'],x:'Hips sticking out. Squeeze your glutes.'}),
+N('incpush','Incline push-up','reps','Push','chest,triceps','shoulders,core',{gear:['bench',44,90,42],
+  k:two(P(4,75,52,{h:{x:62,y:47},f:[-83,50,0],n:-10}),P(17,55,67,{h:{x:62,y:47},f:[-83,56,0],n:-14}),'Lower your chest to the edge','Push away',1.2,.9),
+  c:['Hands on a bench, step or sturdy chair against a wall','Body in one straight line','The higher your hands, the easier it is'],x:'Using something that can slide or tip. Test it first.'}),
+N('decpush','Decline push-up','reps','Push','chest,shoulders','triceps,core',{adv:1,gear:['bench',-146,88,46],
+  k:two(P(18,66,86,{h:hands,f:{x:-76,y:60,r:75},n:-14}),P(20,48,108,{h:hands,f:{x:-75,y:60,r:75},n:-22}),'Lower your chest','Push the floor away',1.3,.9),
+  c:['Feet on a step, bench or sturdy chair','Hands just wider than your shoulders','Keep your stomach and glutes tight'],x:'Lower back sagging. Use a lower step.'}),
+N('slowpush','Slow push-up','reps','Push','chest,triceps','shoulders,core',{
+  k:two(top({}),low,'Lower for a slow count of four','Push up strongly',3.4,.9),
+  c:['Count to four on the way down','No rest at the bottom','Fewer reps than normal push-ups'],x:'Speeding up halfway. Stop the set when you cannot go slowly.'}),
+N('clappush','Explosive push-up','reps','Push','chest,triceps','shoulders,core',{adv:1,snap:1,th:1,
+  k:[[low,.28,.08,'Push so hard your hands leave the floor'],[P(20,56,66,{h:{x:74,y:17},f:[-83,58,0],n:-10}),.24,0,'Land with soft elbows'],[top({}),.6,.05,'Lower with control']],
+  c:['Lower with control, then push up fast','Hands leave the floor a little','Land softly and go straight into the next'],x:'Landing on straight arms. Bend your elbows as you land.'}),
+N('divebomb','Dive bomber push-up','reps','Push','shoulders,chest','triceps,core',{adv:1,th:0,
+  k:[[pike,.9,.15,'Swoop down between your hands'],[low,.7,0,'Scoop your chest up'],[P(28,25,50,{c:-14,n:-12,h:hands,f:[-83,72,0]}),1.1,.25,'Push your hips back up']],
+  c:['Start with your hips high','Chest skims the floor, then comes up','Push straight back to the start'],x:'Dropping your hips hard at the end. Move smoothly.'}),
+N('updown','Plank up and down','reps','Core','core,triceps','shoulders,chest',{th:0,
+  k:[[fore,.5,.1,'One hand up'],[P(26,34,78,{h:{x:84,y:4},g:{u:2,l:90},f:[-83,60,0],n:-9}),.5,0,'Then the other'],[top({}),.5,.15,'One elbow down'],[P(26,34,78,{g:{x:84,y:4},h:{u:2,l:90},f:[-83,60,0],n:-9}),.5,0,'Then the other']],
+  c:['Start in a forearm plank','Up onto one hand, then the other','Change the leading arm each rep'],x:'Hips swinging. Widen your feet and slow down.'}),
+N('sphinxpush','Forearm push-up','reps','Push','triceps','chest,core',{adv:1,
+  k:two(P(27,31,81,{h:{x:118,y:5},f:[-83,60,0],n:-8}),P(24,44,73,{h:{x:118,y:5},f:[-83,60,0],n:-12}),'Press until your arms are straight','Lower your elbows softly',1,1.3),
+  c:['Forearms flat on the floor','Press through your palms','Do it from your knees to start with'],x:'Elbows flaring out. Keep them shoulder width apart.'}),
+N('crabdip','Floor dip','reps','Push','triceps','shoulders,glutes',{
+  k:two(P(0,40,-64,{h:{x:-54,y:4},f:[46,0,0]}),P(1,33,-71,{h:{x:-54,y:4},f:[46,0,0]}),'Bend your elbows straight back','Press up',1.1,.9),
+  c:['Sit, hands behind you, then lift your hips','Fingers point to your feet','Only your elbows bend'],x:'Just moving your hips up and down. Keep them level and bend your arms.'}),
+N('wallhs','Wall handstand hold','time','Push','shoulders','triceps,core',{adv:1,ext:[-40,44,250],dyn:wall(28,250),
+  k:hold(P(0,131,179,{h:{x:-4,y:4},f:{x:4,y:227,r:176},n:12}),P(0,132,179,{h:{x:-4,y:4},f:{x:4,y:228,r:176},n:12}),'Push the floor away','Breathe and hold'),
+  c:['Clear the space around you','Hands a short step from the wall, kick up gently','Come down before you are tired'],x:'Holding too long. Skip this if you have blood pressure, eye or neck problems.'}),
+N('hspush','Handstand push-up','reps','Push','shoulders,triceps','core',{adv:1,ext:[-40,44,250],dyn:wall(28,250),
+  k:two(P(0,131,179,{h:{x:-4,y:4},f:{x:4,y:227,r:176},n:12}),P(0,102,179,{h:{x:-8,y:4},f:{x:4,y:198,r:176},n:12}),'Lower your head lightly to a cushion','Press back up',1.6,1.1),
+  c:['Get strong at pike push-ups first','Heels stay on the wall','Put a cushion under your head'],x:'Dropping onto your head. Only lower as far as you can press back.'}),
+/* back */
+N('backext','Back extension','reps','Pull','lower back','glutes,back',{
+  k:two(P(0,13,90,{h:HB(90),f:prone,n:-4}),P(0,14,84,{c:-24,n:-6,h:HB(62),f:prone}),'Lift your chest','Lower slowly',1,1.2,.35),
+  c:['Lie face down, hands by your head','Lift your chest a little','Feet stay on the floor'],x:'Lifting too high. A few centimetres is plenty.'}),
+N('superpull','Superman pull','reps','Pull','back','lower back,shoulders,glutes',{th:1,
+  k:two(P(0,14,82,{c:-20,n:-10,h:{u:108,l:114},f:{x:-94,y:34,r:158}}),P(0,14,82,{c:-22,n:-10,h:{u:280,l:100},f:{x:-94,y:34,r:158}}),'Pull your elbows to your ribs','Reach long again',.9,1,.3),
+  c:['Lie face down, chest and legs just off the floor','Pull your elbows down and back','Squeeze your shoulder blades'],x:'Cranking your neck up. Look at the floor.'}),
+N('benty','Bent-over arm raise','reps','Pull','shoulders,back','lower back',{
+  k:two(P(-24,96,70,{h:[2,.96],n:-12}),P(-24,96,70,{h:[114,.97],n:-12}),'Lift your arms in line with your ears','Lower slowly',1,1.2,.4),
+  c:['Tip forward with a flat back','Thumbs up, arms in a wide Y','Pause at the top'],x:'Shrugging. Keep your shoulders away from your ears.'}),
+N('doorrow','Doorway row','reps','Pull','back','biceps,core',{ext:[-50,50,200],dyn:()=>RC(34,205,10,205,'gl',1),
+  k:two(P(-15,101,-15,{h:{x:33,y:138},f:[6,0,0]}),P(5,104,-3,{h:{x:33,y:138},f:[6,0,0]}),'Pull your chest to the frame','Lean back slowly',1,1.5,.3),
+  c:['Hold both sides of a solid door frame','Lean back with a straight body','Feet closer to the frame makes it harder'],x:'Holding the door or the handle. Only hold the fixed frame.'}),
+N('revplank','Reverse plank','time','Core','glutes,core','shoulders,hamstrings,triceps',{
+  k:hold(P(0,45,-68,{h:{x:-57,y:4},f:{x:91,y:10,r:-70}}),P(0,47,-70,{h:{x:-57,y:4},f:{x:91,y:10,r:-70}}),'Breathe in','Breathe out, lift your hips'),
+  c:['Hands under your shoulders, legs long','Lift your hips into a straight line','Bend your knees to make it easier'],x:'Hips sinking. Squeeze your glutes, or bend your knees.'}),
+/* core */
+N('crunch','Crunch','reps','Core','core','',{
+  k:two(P(0,14,-88,{h:HB(-88),f:[44,0,0]}),P(0,14,-78,{c:26,h:HB(-58),f:[44,0,0]}),'Curl your shoulders up','Lower slowly',.9,1.1,.25),
+  c:['Hands lightly behind your head','Curl your ribs towards your hips','Lower back stays down'],x:'Pulling on your neck. Leave a gap under your chin.'}),
+N('bwsitup','Sit-up','reps','Core','core','',{
+  k:two(P(0,14,-86,{h:[137,.31],f:[42,0,0]}),P(0,14,-6,{h:[46,.31],f:[42,0,0],c:12}),'Curl all the way up','Roll down slowly',1,1.4),
+  c:['Arms crossed on your chest','Peel up one bit at a time','Feet stay on the floor'],x:'Jerking up. Reach your arms forward to help.'}),
+N('tuckup','Tuck-up','reps','Core','core','quads',{
+  k:two(P(0,14,-88,{h:[262,.96],f:{x:93,y:24,r:-65}}),P(0,15,-32,{c:14,n:6,h:{x:30,y:56},f:{x:38,y:46,r:-20}}),'Sit up and hug your knees','Open out slowly',.9,1.2,.1),
+  c:['Start long, arms and legs just off the floor','Bring your knees and chest together','Open out with control'],x:'Crashing back down. Slow the second half.'}),
+N('vup','V-up','reps','Core','core','quads',{adv:1,
+  k:two(P(0,14,-90,{h:[262,.96],f:flat}),P(0,15,-42,{c:14,n:8,h:[104,.97],f:{x:60,y:90,r:-30}}),'Fold up, hands to feet','Lower slowly',1,1.4,.1),
+  c:['Legs and arms stay long','Lift both at the same time','Get good at tuck-ups first'],x:'Back arching as you lower. Bend your knees a little.'}),
+N('toetouch','Toe touches','reps','Core','core','',{
+  k:two(P(0,14,-88,{h:[186,.95],f:{x:8,y:110,r:0}}),P(0,14,-74,{c:26,n:6,h:[158,.97],f:{x:8,y:110,r:0}}),'Reach up to your toes','Lower slowly',.8,1,.2),
+  c:['Legs straight up','Reach up, not forward','Bend your knees if your legs feel tight'],x:'Swinging your arms. Lift from your ribs.'}),
+N('flutter','Flutter kicks','time','Core','core','quads',{snap:1,th:0,
+  k:two(sup({f:{x:93,y:42,r:-65},k:{x:97,y:20,r:-72}}),sup({f:{x:97,y:20,r:-72},k:{x:93,y:42,r:-65}}),'Small quick kicks','Small quick kicks',.3,.3,0),
+  c:['Lower back pressed into the floor','Legs long, small kicks','Lift your legs higher to make it easier'],x:'Back arching. Raise your legs.'}),
+N('seattuck','Seated knee tuck','reps','Core','core','quads',{
+  k:two(P(0,15,-36,{h:{x:-52,y:4},f:{x:91,y:26,r:-65}}),P(0,15,-28,{c:4,h:{x:-52,y:4},f:{x:38,y:46,r:-20}}),'Pull your knees in','Stretch out again',.9,1.1,.15),
+  c:['Sit and lean back on your hands','Feet stay off the floor','Lean back as your legs go out'],x:'Dropping your feet. Do fewer, without touching down.'}),
+N('hollowrock','Hollow rock','reps','Core','core','quads',{adv:1,lin:0,
+  k:two(P(0,15,-80,{c:18,n:12,h:[228,.95],f:{x:96,y:22,r:-70}}),P(-4,19,-96,{c:16,n:14,h:[246,.95],f:{x:82,y:64,r:-48}}),'Rock back','Rock forward',.6,.6,0),
+  c:['Hold a hollow shape and do not let it change','Small smooth rocks','Get steady with the hollow hold first'],x:'Folding at the hips to rock. Keep your shape and make it smaller.'}),
+N('highplank','High plank','time','Core','core','shoulders,chest,glutes',{
+  k:hold(top({}),top({y:51,t:69}),'Breathe in','Breathe out and brace'),
+  c:['Hands under your shoulders','Straight line from head to heels','Push the floor away'],x:'Hips sagging. Squeeze your glutes, or end the set.'}),
+N('planksaw','Plank saw','time','Core','core','shoulders',{th:0,
+  k:two(P(30,30,81,{h:{u:-9,l:90},f:[-83,74,0],n:-8}),P(22,32,80,{h:{u:6,l:90},f:[-83,54,0],n:-8}),'Rock back','Rock forward',.9,.9,0),
+  c:['Start in a forearm plank','Rock forward and back from your toes','Body stays in one line'],x:'Hips moving up and down. Make the rock smaller.'}),
+N('bearhold','Bear hold','time','Core','core','quads,shoulders',{
+  k:hold(P(2,70,92,{h:{x:64,y:4},f:[-58,64,0],n:-18}),P(2,71,92,{h:{x:64,y:4},f:[-58,64,0],n:-18}),'Breathe in','Breathe out and brace'),
+  c:['On hands and knees, toes tucked under','Lift your knees a few centimetres','Back flat like a table'],x:'Hips too high. Knees stay just off the floor.'}),
+N('plankpike','Plank to pike','reps','Core','core,shoulders','hamstrings,calves',{
+  k:two(top({}),pike,'Push your hips up and back','Lower to a plank',1,1.1,.2),
+  c:['Start in a high plank','Push back until you make an upside-down V','Keep your legs long'],x:'Sagging as you come back. Stop in a straight line.'}),
+N('sidedip','Side plank hip lift','reps','Core','core','glutes,shoulders',{side:1,view:'front',
+  k:two(P(5,25,-60,{h:{u:42,l:-35},g:{u:0,l:90},f:{x:104,y:16,r:0},k:{x:92,y:6,r:0},n:-8}),P(8,46,-74,{h:{u:42,l:-35},g:{u:0,l:90},f:{x:104,y:16,r:0},k:{x:92,y:6,r:0},n:-6}),'Lift your hips high','Lower to just off the floor',.9,1.1,.25),
+  c:['Elbow right under your shoulder','Lift from your waist','Drop your lower knee to make it easier'],x:'Rolling forward. Keep your top hip stacked.'}),
+N('sidestar','Side plank leg lift','time','Core','core,glutes','shoulders',{side:1,view:'front',adv:1,
+  k:two(P(8,44,-73,{h:[172,.95],g:{u:0,l:90},f:{x:102,y:30,r:0},k:{x:92,y:6,r:0},n:-6}),P(8,45,-74,{h:[172,.95],g:{u:0,l:90},f:{x:104,y:70,r:0},k:{x:92,y:6,r:0},n:-6}),'Lift your top leg','Lower slowly',1.1,1.1,.2),
+  c:['Get steady in a side plank first','Lift your top leg, toes forward','Hips stay high'],x:'Hips sinking as the leg lifts. Go back to a plain side plank.'}),
+N('bdcrunch','Bird dog crunch','reps','Core','core','glutes,lower back',{side:1,
+  k:two(P(0,58,78,{h:{x:62,y:4},g:[92,.96],f:{x:-95,y:66,r:95},k:kn,n:-10}),P(-2,60,84,{c:16,n:10,h:{x:62,y:4},g:{u:-12,l:66},f:{x:-22,y:26,r:110},k:kn}),'Elbow and knee meet','Reach long again',1.1,1.1,.2),
+  c:['On hands and knees','Opposite elbow and knee meet under you','Reach long between reps'],x:'Rushing. Pause at each end.'}),
+N('standcrunch','Standing knee to elbow','reps','Core','core','quads',{th:0,
+  k:(q=>[[q({}),.45,.05,'Knee up, chest down to meet it'],[q({c:22,t:4,f:{x:24,y:72,r:10}}),.45,.12,'Stand tall'],[q({}),.45,.05,'Other knee'],[q({c:22,t:4,k:{x:24,y:72,r:10}}),.45,.12,'Stand tall']])(o=>P(0,105,0,{h:HB(o.c||0),f:[0,0,0],k:[0,0,0],...o})),
+  c:['Hands lightly behind your head','Crunch as your knee comes up','Count both sides as one'],x:'Just lifting the knee. Bring your ribs down to meet it.'}),
+/* cardio */
+N('heelflick','Heel flicks','time','Power','hamstrings,calves','quads',{snap:1,th:0,
+  k:[[st({f:{x:-32,y:58,r:95},k:[0,20,0],h:{u:-30,l:55},g:{u:34,l:115}}),.18,.02,'Heels to your bottom'],[st({f:[0,14,0],k:[0,14,0],h:{u:0,l:80},g:{u:0,l:80}}),.18,0,'Heels to your bottom'],[st({k:{x:-32,y:58,r:95},f:[0,20,0],g:{u:-30,l:55},h:{u:34,l:115}}),.18,.02,'Light, quick feet'],[st({f:[0,14,0],k:[0,14,0],h:{u:0,l:80},g:{u:0,l:80}}),.18,0,'Light, quick feet']],
+  c:['Jog on the spot','Flick your heels up behind you','Stay on the balls of your feet'],x:'Leaning forward. Stay tall with your knees pointing down.'}),
+N('fastfeet','Fast feet','time','Power','calves,quads','glutes,core',{snap:1,th:0,
+  k:two(P(-16,86,24,{h:{u:20,l:96},f:[0,20,9],k:[0,4,0],n:-6}),P(-16,86,24,{h:{u:20,l:96},f:[0,4,0],k:[0,20,9],n:-6}),'Tiny, fast steps','Tiny, fast steps',.13,.13,0),
+  c:['Sit into a small squat','Run on the spot as fast as you can','Stay low'],x:'Standing up as you tire. Stay low, or stop and rest.'}),
+N('skipping','Skipping without a rope','time','Power','calves','quads,core,shoulders',{snap:1,th:0,
+  k:two(P(3,103,0,{h:{u:-6,l:58},f:[0,16,0]}),P(4,113,0,{h:{u:-2,l:50},f:[0,34,7]}),'Small, light hops','Small, light hops',.2,.22,0),
+  c:['Small hops on the balls of your feet','Turn an imaginary rope with your wrists','Swap feet or hop side to side for variety'],x:'Jumping too high. A few centimetres is enough.'}),
+N('starjump','Star jump','reps','Power','quads,glutes','calves,shoulders',{view:'front',snap:1,th:0,adv:1,
+  k:[[P(0,72,0,{h:[-14,.9],f:[14,0,0]}),.3,.08,'Jump up and make a star'],[P(0,122,0,{h:[138,.98],f:[40,28,16]}),.32,0,'Land softly'],[P(0,98,0,{h:[30,.95],f:[14,0,0]}),.35,.05,'Sink into the next one']],
+  c:['Start in a small squat','Jump up, arms and legs wide','Bring your feet back together to land'],x:'Landing with stiff legs. Bend your knees and land quietly.'}),
+N('tuckjump','Tuck jump','reps','Power','quads,glutes','core,calves',{snap:1,th:0,adv:1,
+  k:[[P(-18,76,26,{h:[-30,.96]}),.3,.05,'Jump and lift your knees'],[P(0,130,6,{h:{x:42,y:128},f:{x:0,y:92,r:20}}),.3,0,'Land softly'],[P(0,101,4,{h:[20,.96]}),.32,0,'Sink into the next one']],
+  c:['Swing your arms and jump up','Bring your knees up towards your hands','Land softly and reset'],x:'Dropping your chest to meet your knees. Bring the knees up.'}),
+N('lungejump','Jumping lunge','reps','Power','quads,glutes','calves,hamstrings',{snap:1,th:0,adv:1,
+  k:(a=>[[P(0,62,5,{f:[40,0,0],k:[-62,55,0],h:{u:-34,l:50},g:{u:36,l:116}}),.28,.08,'Jump and swap legs'],[a,.28,0,'Land softly'],[P(0,62,5,{k:[40,0,0],f:[-62,55,0],g:{u:-34,l:50},h:{u:36,l:116}}),.28,.08,'Jump and swap legs'],[a,.28,0,'Land softly']])(P(0,116,2,{f:{x:10,y:30,r:25},k:{x:-10,y:30,r:25},h:{u:0,l:82}})),
+  c:['Start in a lunge','Jump, swap legs in the air, land in a lunge','Count both legs as one'],x:'Back knee hitting the floor. Do not sink as low, or step instead.'}),
+N('sqthrust','Squat thrust','reps','Power','quads,core','shoulders,calves',{snap:1,th:0,
+  k:[[P(62,105,0,{h:[4,.97],f:[62,0,0]}),.55,.08,'Hands to the floor'],[P(42,48,96,{h:hands,f:[46,30,0],n:-20}),.24,0,'Jump your feet back'],[top({}),.26,.1,'Jump your feet in'],[P(42,48,96,{h:hands,f:[46,30,0],n:-20}),.5,0,'Stand up tall']],
+  c:['A burpee without the push-up or the jump','Brace before your feet go back','Stand all the way up'],x:'Hips sagging as your feet land. Brace first.'}),
+N('stepburpee','Step-back burpee','reps','Power','quads,core','shoulders,chest',{th:0,
+  k:(sit=>[[P(62,105,0,{h:[4,.97],f:[62,0,0]}),.8,.1,'Hands to the floor'],[sit({}),.5,0,'Step one foot back'],[P(34,56,86,{h:hands,f:[46,30,0],k:[-68,56,0],n:-16}),.5,0,'Step the other foot back'],[top({}),.5,.2,'Step one foot in'],[P(34,56,86,{h:hands,k:[46,30,0],f:[-68,56,0],n:-16}),.5,0,'Step the other foot in'],[sit({}),.8,0,'Stand up tall']])(o=>P(42,48,96,{h:hands,f:[46,30,0],k:[46,30,0],n:-20,...o})),
+  c:['Step, do not jump','Hold the plank for a breath','Reach up tall at the end'],x:'Rushing. This is the quiet, low-impact version, so take your time.'}),
+N('inchpush','Inchworm push-up','reps','Power','chest,core','shoulders,hamstrings,triceps',{th:3,
+  k:(()=>{const F=P(-14,96,150,{h:{x:28,y:4}}),W=P(32,88,118,{h:{x:90,y:4},f:[-8,26,0],n:-6}),T=P(92,49,70,{h:{x:148,y:4},f:[-13,60,0],n:-12});return[[st({h:[4,.97]}),.9,.1,'Fold down'],[F,.7,0,'Walk your hands out'],[W,.7,0,'Walk your hands out'],[T,1,.1,'Lower your chest'],[P(97,22,86,{h:{x:148,y:4},f:[-13,60,0],n:-16}),.8,0,'Push the floor away'],[T,.7,0,'Walk back in'],[W,.7,0,'Walk back in'],[F,.9,0,'Roll up to standing']]})(),
+  c:['Walk your hands out to a plank','Do one push-up','Walk back in and stand tall'],x:'Hips sagging in the plank. Squeeze your glutes.'}),
+N('stclimb','Standing climbers','time','Power','quads,core','shoulders,calves',{snap:1,th:0,
+  k:(d=>[[st({f:{x:26,y:70,r:10},k:[0,14,0],h:{u:20,l:130},g:[172,.97]}),.24,.05,'Reach up, knee up'],[d,.24,0,'Swap sides'],[st({k:{x:26,y:70,r:10},f:[0,14,0],g:{u:20,l:130},h:[172,.97]}),.24,.05,'Reach up, knee up'],[d,.24,0,'Swap sides']])(st({f:[0,8,0],k:[0,8,0],h:{u:60,l:150},g:{u:60,l:150}})),
+  c:['Like climbing a ladder on the spot','Opposite arm and knee go up together','March it to keep it quiet'],x:'Leaning back. Stay tall.'}),
+N('frontkick','Front kicks','time','Power','quads,core','glutes,hamstrings',{snap:1,th:0,
+  k:(d=>[[d,.32,.05,'Knee up and kick'],[P(0,103,-10,{h:{u:28,l:142},f:{x:90,y:75,r:-25},k:[0,0,0]}),.32,.05,'Foot back down'],[d,.32,.05,'Other leg'],[P(0,103,-10,{h:{u:28,l:142},k:{x:90,y:75,r:-25},f:[0,0,0]}),.32,.05,'Foot back down']])(P(0,103,0,{h:{u:28,l:142},f:[0,0,0],k:[0,0,0]})),
+  c:['Hands up by your chin','Lift the knee, then push the foot out','Kick low first and build up'],x:'Snapping your knee straight. Stop just short of locked.'}),
+N('crabtouch','Crab toe touch','reps','Core','core,triceps','glutes,shoulders',{th:0,
+  k:(q=>[[q({}),.5,.05,'One hand and the opposite foot'],[P(0,38,-50,{h:[104,.97],g:{x:-56,y:4},f:[46,0,0],k:{x:30,y:92,r:-10}}),.5,.12,'Back down'],[q({}),.5,.05,'Other side'],[P(0,38,-50,{g:[104,.97],h:{x:-56,y:4},k:[46,0,0],f:{x:30,y:92,r:-10}}),.5,.12,'Back down']])(o=>P(0,38,-62,{h:{x:-54,y:4},g:{x:-54,y:4},f:[46,0,0],k:[46,0,0],...o})),
+  c:['Sit, hands behind you, and lift your hips','Touch one hand to the opposite foot','Count both sides as one'],x:'Hips dropping to the floor. Rest, then lift them again.'}),
+]})(),
 ];
 /* equipment each move needs, on top of its main type */
 const EXTRA={split:['bench'],thrust:['bench'],bench:['bench'],incline:['bench'],skull:['bench'],onerow:['bench'],pullover:['bench'],stepup:['box'],preacher:['bench'],inccurl:['bench'],incrow:['bench'],dip:['bench']};
@@ -1108,11 +1325,20 @@ const snapW=(e,w)=>{const l=ownL(e);return l&&w?[...l].reverse().find(x=>x<=w+.0
 const topW=a=>Math.max(...a.map(x=>x.w));
 /* extra reps (or 5 second steps) to earn before a jump in weight: none up to 10%, 2 up to 25%, 4 up to 50%, then 6 */
 const jumpX=(it,e,w,up)=>{const q=up/w,x=q<=1.101?0:q<=1.26?2:q<=1.51?4:6;return(e.kind==='time'?5:1)*Math.min(x,Math.ceil(it.v/2))};
+/* bodyweight moves get harder by adding reps or seconds, then by moving on to the next step */
+function bwNext(e,it,a,sets){const last=`Last time: ${a.map(x=>fv(x.k,x.v)).join(', ')}`,lo=Math.min(...a.map(x=>x.v)),tm=e.kind==='time',u=tm?' s':' reps';
+  if(e.kind==='run'||e.soft||!['Legs','Push','Pull','Core','Power'].includes(e.area)||!DB.set.suggest||kid()||a.length<Math.min(2,sets)||lo<it.v)return{w:0,why:last};
+  if(a.every(x=>x.e===3))return{w:0,v:lo,why:`${last}. That felt hard, so stay here once more.`};
+  const top=it.v+(tm?30:Math.max(4,Math.min(it.v,10))),n=stepOf(e.id,1),v=Math.min(top,lo+(tm?5:1));
+  return lo>=top?{w:0,v:top,why:`${last}. ${n?`You are ready for the next step: ${EX(n).name}.`:tm?'To make it harder, rest less.':'To make it harder, take 3 seconds to lower.'}`}:{w:0,v,why:`${last}. Aim for ${v}${u}.`,up:1}}
+/* easiest to hardest */
+const LADDER=['wallpush incpush kneepush pushup slowpush decpush clappush','closepush sphinxpush','pikepush hspush','asquat bwsplit pistol','bwrevlunge bwlunge lungejump','bwsumo cossack','bwlat cossack','bridgehold bridgemarch slbridge hamwalk nordic','goodmorn slreach','bwcalf slcalf','wallsit wallsit1','crunch bwsitup tuckup vup','seattuck tuckup','deadbug hollow hollowrock','highplank plank planksaw','sidedip sideplank sidestar','birddog bdcrunch','backext superman superpull','stepburpee sqthrust burpee','squatjump tuckjump'].map(x=>x.split(' '));
+const stepOf=(id,d)=>{for(const l of LADDER){const i=l.indexOf(id),x=i<0?null:l[i+d];if(x&&!isAv(EX(x),AV())&&!(kid()&&EX(x).adv))return x}return''};
 function suggest(id,it,sets){const e=EX(id),hh=hist(id),hf=histL(id),h=hf.length?hf:hh;
   if(!h.length&&kid()&&e.w){const l=ownL(e),t=Math.max(2,(it.w||stW(e))*.35);return{w:l?[...l].reverse().find(x=>x<=t)||l[0]:fromU(Math.max(1,Math.round(toU(t)))),why:'Start light. Learn the move first.'}}
   if(!h.length&&e.w&&e.kind==='reps'){const b=stW(e),q=snapW(e,it.w||b);if(ownL(e)&&q===ownL(e)[0]&&q>b*1.55)return{w:q,v:Math.ceil(it.v/2),why:`${fw(q)} is your lightest, but most people start this move near ${fw(b)}. ${it.v>1?'Do fewer reps, and stop':'Take it slowly, and stop'} if your form slips.`}}
   if(!h.length)return{w:e.w?snapW(e,it.w||stW(e)):0,why:e.w?'Pick a weight you could lift two more times at the end.':''};
-  const a=h[0].sets,w=topW(a);if(!e.w||e.kind==='run')return{w:0,why:`Last time: ${a.map(x=>fv(x.k,x.v)).join(', ')}`};
+  const a=h[0].sets,w=topW(a);if(!e.w||e.kind==='run')return bwNext(e,it,a,sets);
   const last=`Last time: ${fw(w)} for ${a.filter(x=>x.w===w).map(x=>fv(x.k,x.v)).join(', ')}.`;
   const sw=snapW(e,w),near=Math.abs(sw-w)>.05?` ${fw(sw)} is the closest you own.`:'';if(!DB.set.suggest||kid())return{w:sw,why:last+near};
   const hit=(q,ww)=>{const t=q.filter(x=>x.w>=ww-.01);return t.length>=Math.min(2,sets)&&t.every(x=>x.v>=it.v)};
@@ -1264,7 +1490,7 @@ PG.move=p=>{const e=EX(p.ex),h=hist(p.ex),b=bests(p.ex),w=actW(p.ex)??(h.length?
   return`<div class="bar flt" style="${cv(w)}"><button class="ic" data-a="pop" aria-label="Back">${I.back}</button><div class="t ell" aria-hidden="true">${esc(e.name)}</div><button class="lnk" data-a="slow">${DB.set.speed===1?'Slow motion':'Normal speed'}</button>${e.custom?`<button class="ic" data-a="exMore" data-id="${esc(e.id)}" aria-label="Move options">${I.more}</button>`:''}</div><div class="scroll sl"><section class="slab mv" style="${cv(w)}">${stage(p.ex,w,{wt:1})}</section><div class="body"><h1>${esc(e.name)}</h1>
   <p style="margin:10px 0 2px">${e.m1.length?`<b>Works</b> ${e.m1.join(', ')}`:'Full rest'}</p>${e.m2.length?`<p class="mid sm">Also ${e.m2.join(', ')}. ${eqT(e)}${e.side?', one side at a time':''}.</p>`:`<p class="mid sm">${EQ[e.eq]}</p>`}
   ${isAv(e,AV())?`<p class="note" style="margin-top:12px">Being avoided while you rest your ${hurtN()}.</p>`:''}${e.note?`<p class="note" style="margin-top:12px">${esc(e.note)}</p>`:''}
-  ${tab==='history'&&h.length?PV():''}<h2 style="margin:22px 0 4px">How to do it</h2><ul class="cues">${e.c.map(c=>`<li>${c}</li>`).join('')}</ul><p class="note" style="margin-top:8px"><b>Watch for:</b> ${e.x[0].toLowerCase()+e.x.slice(1)}</p>
+  ${tab==='history'&&h.length?PV():''}<h2 style="margin:22px 0 4px">How to do it</h2><ul class="cues">${e.c.map(c=>`<li>${c}</li>`).join('')}</ul><p class="note" style="margin-top:8px"><b>Watch for:</b> ${e.x[0].toLowerCase()+e.x.slice(1)}</p>${pages.some(q=>q.k==='session')?'':[['Easier',-1],['Harder',1]].map(([l,d])=>{const x=stepOf(e.id,d);return x?rowEx(x,l,'move'):''}).join('')}
   ${tab==='history'&&h.length?'':PV()}</div></div><div class="foot">${pages.some(q=>q.k==='session')?'<button class="btn" data-a="pop">Back to my workout</button></div>':`<div class="two"><button class="btn" data-a="addTo" data-id="${esc(e.id)}">Add to a workout</button>${formOK(e)?`<button class="btn alt" data-a="formM" data-id="${esc(e.id)}">Check my form</button>`:''}</div></div>`}`};
 const setsTxt=a=>a.length>1&&a.every(x=>x.k!=='run'&&x.w===a[0].w&&x.v===a[0].v&&x.k===a[0].k)?`${a.length} × ${fv(a[0].k,a[0].v)}${a[0].w?` at ${fw(a[0].w)}`:a[0].k==='reps'?' reps':''}`:a.map(x=>x.k==='run'?(x.s?`${fd(x.v)} in ${mmss(x.s)}`:fd(x.v)):x.w?`${fw(x.w)} × ${fv(x.k,x.v)}`:fv(x.k,x.v)+(x.k==='reps'&&a.length===1?' reps':'')).join(', ');
 SH.addTo=s=>`<h2>Add ${esc(EX(s.id).name)} to</h2>${DB.workouts.map(w=>`<button class="row" data-a="addToW" data-id="${w.id}"><span class="g"><h3>${esc(w.name)}</h3></span>${chev}</button>`).join('')}<button class="btn alt" style="margin-top:12px" data-a="addToW" data-id="">New workout</button>`;
@@ -1738,6 +1964,35 @@ PROG.push(
  {id:'runstr6',name:'Stronger runner',d:'Two strength sessions a week to go with your runs.',weeks:6,per:2,fig:'slbridge',mk:(w,i)=>{const s=wv(w,[2,3,3,3,4,4]);return[
    {name:'Hips and calves',blocks:[S('lunge',s,wv(w,[6,8,8,10,10,10]),6,60),SS(s,45,['slbridge',8+w],['calf',12+w,8]),SS(2,30,['sideplank',25+w*5],['deadbug',8+w])]},
    {name:'Hinge and core',blocks:[S('rdl',s,wv(w,[8,10,10,10,12,12]),10,75),SS(s,45,['bridgemarch',10+w*2],['donkey',8+w]),SS(2,30,['plank',30+w*5],['superman',8+w])]}][i]}});
+/* 8.1: bodyweight library */
+Object.assign(GV,{bwlunge:8,bwrevlunge:8,bwsplit:8,kneedrive:8,bwlat:8,cossack:5,bwsumo:12,sqpulse:15,sqcalf:12,pistol:4,slreach:8,goodmorn:12,bwcalf:15,slcalf:10,toeraise:15,nordic:4,kneelback:8,hamwalk:6,kneelift:12,legback:12,legside:12,wallpush:12,incpush:10,decpush:8,slowpush:6,clappush:5,divebomb:5,updown:6,sphinxpush:6,crabdip:10,hspush:3,wallhs:20,backext:10,superpull:10,benty:10,doorrow:10,crunch:15,bwsitup:10,tuckup:10,vup:8,toetouch:12,seattuck:10,hollowrock:10,plankpike:8,sidedip:10,bdcrunch:8,standcrunch:10,starjump:8,tuckjump:6,lungejump:6,sqthrust:8,stepburpee:6,inchpush:5,crabtouch:8,wallsit1:20,fastfeet:20,sidestar:20});
+['pushup closepush kneepush wallpush incpush decpush slowpush clappush divebomb sphinxpush inchpush','pikepush hspush wallhs press kbpress arnold','asquat bwsumo sqpulse sqhold sqcalf squatjump goblet dbgoblet dbsquat sumo','bwlunge bwrevlunge bwsplit kneedrive lungejump lunge splitsq split kblunge','bwlat cossack latlunge','bridgehold hamwalk bridgemarch slbridge thrust dbbridge','bwcalf slcalf calf','wallsit wallsit1','goodmorn slreach slrdl rdl','donkey kneelift legback','superman backext superpull','crunch bwsitup tuckup vup toetouch situp ballcrunch','hollow hollowrock','plank highplank planksaw updown','bear bearhold','sideplank sidedip sidestar','birddog bdcrunch','burpee sqthrust stepburpee inchpush','squatjump tuckjump starjump','highknees heelflick fastfeet skipping stclimb','crabdip crabtouch dip'].forEach(x=>TWIN.push(x.split(' ')));
+Object.entries({Knee:'bwlunge bwrevlunge bwsplit kneedrive bwsumo bwlat cossack sqpulse sqhold sqcalf pistol wallsit1 nordic kneelback kneelift bearhold bdcrunch heelflick fastfeet skipping starjump tuckjump lungejump sqthrust stepburpee frontkick stclimb',
+ 'Lower back':'slreach goodmorn pistol backext superpull benty crunch bwsitup tuckup vup toetouch flutter seattuck hollowrock divebomb kneelift sqthrust stepburpee inchpush crabtouch nordic decpush tuckjump standcrunch',
+ Shoulder:'wallpush incpush decpush slowpush clappush divebomb updown sphinxpush crabdip wallhs hspush benty superpull revplank highplank planksaw bearhold plankpike sidedip sidestar bdcrunch sqthrust stepburpee inchpush crabtouch stclimb starjump seattuck doorrow',
+ Elbow:'wallpush incpush decpush slowpush clappush divebomb updown sphinxpush crabdip wallhs hspush inchpush doorrow crabtouch',
+ Wrist:'wallpush incpush decpush slowpush clappush divebomb updown sphinxpush crabdip wallhs hspush revplank highplank bearhold plankpike bdcrunch sqthrust stepburpee inchpush crabtouch kneelift seattuck',
+ Hip:'bwlunge bwrevlunge bwsplit kneedrive bwsumo bwlat cossack pistol slreach sqpulse legside legback lungejump tuckjump starjump frontkick stclimb standcrunch flutter vup hollowrock seattuck tuckup sidestar bdcrunch',
+ 'Ankle or foot':'bwlunge bwrevlunge bwsplit kneedrive cossack pistol slreach sqcalf bwcalf slcalf toeraise heelflick fastfeet skipping starjump tuckjump lungejump sqthrust stepburpee inchpush plankpike divebomb bwlat stclimb'}).forEach(([k,v])=>{HURT[k]+=' '+v;v.split(' ').forEach(x=>HSET[k].add(x))});
+Object.assign(GENT,{wallpush:'doorrow',highplank:'deadbug birddog bridgemarch slbridge',crunch:'deadbug bridgemarch birddog',bwsitup:'deadbug bridgemarch birddog',skipping:'march',heelflick:'march',fastfeet:'march',stclimb:'march',frontkick:'march',backext:'birddog bridgemarch deadbug',superpull:'birddog bridgemarch wallangel'});
+LK.splice(3,0,['bw','Bodyweight']);LD.bw='No equipment. A few moves use a wall, a door frame or a sturdy chair.';
+LIBS.bw={10:[
+['Ten-minute starter','asquat:10+incpush:8+bridgehold:20/30'],['No-kit wake-up','bwrevlunge:6+kneepush:8+standcrunch:10/30'],['Ten-minute core','crunch:12+sidedip:8+flutter:20/30']],
+15:[
+['Push, squat, brace','pushup:8+asquat:15+highplank:30/40'],['Legs and glutes, no kit','bwsplit:8+goodmorn:12+bridgehold:30/40'],['Back and core, no kit','superpull:10+bdcrunch:8+crunch:12/35'],['Wall workout','wallpush:12+wallsit:30+slcalf:10+legback:10/35']],
+20:[
+['Full body, no kit','bwrevlunge:8+pushup:8+superpull:10/45;sqhold:30+seattuck:10/40'],['Upper body, no kit','pushup:8+superpull:10/50;pikepush:6+crabdip:10/50'],['Lower body, no kit','bwsplit:8+hamwalk:6/50;bwlat:6+slcalf:10/40']],
+30:[
+['Bodyweight strength','bwsplit:8/60;slowpush:6/60;doorrow:10/50;slreach:8/45;sidedip:10+tuckup:10/45'],['Bodyweight circuit','asquat:15+pushup:8+planksaw:30/60;bwrevlunge:8+superpull:10+crunch:12/60'],['Low-impact sweat','stepburpee:6+sqcalf:12+bearhold:20/45;stclimb:30+frontkick:30+bridgemarch:10/45'],['Advanced bodyweight','pistol:4/90;decpush:8/75;nordic:4/75;divebomb:5+vup:8/60']],
+45:[
+['Full session, no kit','bwsplit:8/60;pushup:8/60;slreach:8/50;doorrow:10/50;pikepush:6+crabdip:10/60;sidedip:10+bwsitup:10/45'],['Bodyweight engine','bwlat:6+slowpush:5/60;A12|sqthrust:6+asquat:12+highplank:20;A12|bwrevlunge:6+standcrunch:10+skipping:30'],['Legs, push, core','bwsumo:12+bwrevlunge:8/60;pushup:8+crabdip:10/60;bridgemarch:12+slcalf:10/45;plankpike:8+toetouch:12/45']]};
+LIBS.hi[10].push(['Fast ten','fastfeet:20+standcrunch:10+skipping:30/30']);
+LIBS.hi[20].push(['Kick, flick, thrust','heelflick:30+sqthrust:8/30;frontkick:30+highplank:30/30']);
+LIBS.hi[30].push(['Jump and hold','squatjump:8+sqhold:30+stclimb:30+updown:6+kneedrive:8/60']);
+PROG.push({id:'bw8',name:'Eight weeks, no equipment',d:'Three bodyweight sessions a week. Moves get harder every two weeks, with an easy week 5.',weeks:8,per:3,fig:'bwsplit',mk:(w,i)=>{const s=wv(w,[2,3,3,3,2,3,4,4]),p=w>>1,r=wv(w,[8,10,8,10,8,10,8,10]),R=60;return[
+   {name:'Push and squat',blocks:[S(['incpush','kneepush','pushup','slowpush'][p],s,p>2?r-3:r,0,R),S(['asquat','bwsumo','bwrevlunge','bwsplit'][p],s,p<2?r+4:r,0,R),SS(s,45,['superpull',8+w],[['highplank','plank','planksaw','updown'][p],p>2?6:20+w*4])]},
+   {name:'Hinge and core',blocks:[S(['goodmorn','bridgemarch','slreach','hamwalk'][p],s,p>2?6:r+(p<2?4:0),0,R),S('doorrow',s,r,0,R),SS(s,45,[['bwcalf','bwcalf','slcalf','slcalf'][p],p<2?15:10],[['crunch','sidedip','seattuck','tuckup'][p],8+(w%2)*2])]},
+   {name:'Full body circuit',blocks:[SS(s,75,[['asquat','sqcalf','bwlat','kneedrive'][p],p<2?12:8],[['wallpush','incpush','kneepush','pushup'][p],r],['superman',10],[['march','stclimb','stclimb','skipping'][p],30],['bridgehold',20+w*3])]}][i]}});
 function libW(k,m,i){if(k==='re')return{id:uid(),...clone(READY[i])};const[name,spec,belt]=LIBS[k][m][i],blocks=spec.split(';').map(p=>{let f=null,q=/^([AEF])(\d+)\|/.exec(p);if(q){f=[{A:'amrap',E:'emom',F:'time'}[q[1]],+q[2]];p=p.slice(q[0].length)}const[a,r]=p.split('/'),items=a.split('+').map(x=>{const[ex,v]=x.split(':');const e=EX(ex),hv=!f&&+v<=6&&e.eq==='db'&&!e.side;return{ex,v:+v,w:hv?Math.round((LW[ex]||0)*.65)*2:k==='bg'&&{dbgoblet:8,floor:8,row:8,press:5,rdl:8}[ex]||LW[ex]||0}});return{sets:f&&f[0]==='time'?f[1]:f||a.includes('savasana')?1:3,rest:+(r||0),items,...(f?{fmt:f[0],...(f[0]!=='time'?{mins:f[1]}:{})}:{})}});
   if(!belt)return fitW({id:uid(),name,d:'',blocks,...(k==='qk'?{q:1}:{})},m);const t=DB.set,a=t.warm,b=t.cool;t.warm=t.cool=false;try{return fitW({id:uid(),name,d:'',belt,blocks},m)}finally{t.warm=a;t.cool=b}}
 /* bring a library workout to its length, whatever the warm-up settings */
@@ -1750,7 +2005,7 @@ function fitW(w,m){const fx=w.blocks.filter(b=>(!b.fmt||b.fmt==='time')&&!b.item
 const fmtT=b=>b.fmt==='amrap'?`As many rounds as you can in ${b.mins} min`:b.fmt==='emom'?`A new move every minute for ${b.mins} min`:`${pl(b.sets,'round')}, as fast as good form allows`;
 const fmtS=b=>b.fmt==='amrap'?`${b.mins} min`:b.fmt==='emom'?`${b.mins} min`:pl(b.sets,'round');
 /* the library's kinds, grouped so the picker stays one short row */
-const LG=[['Strength',['fu','up','lo','kb','gy','re']],['Cardio',['hi','cf','rn']],['Core and calm',['co','pi','yo','mo','bc','em']],['Quick and easy',['qk','bg','tr']]];
+const LG=[['Strength',['fu','up','lo','bw','kb','gy','re']],['Cardio',['hi','cf','rn']],['Core and calm',['co','pi','yo','mo','bc','em']],['Quick and easy',['qk','bg','tr']]];
 PG.lib=()=>{if(kid()&&DB.lb&&DB.lb.k==='em')DB.lb=null;const o=DB.lb=DB.lb&&LIBS[DB.lb.k]?DB.lb:{k:'fu',m:30},L=LIBS[o.k][o.m].map((x,i)=>[libW(o.k,o.m,i),i]).filter(([w])=>!kid()||!movesOf(w).some(i=>EX(i.ex).adv));
   return bar('Workout library')+`<div class="scroll bld"><h2 class="bh2" style="margin-top:4px">What kind?</h2>${(g=>`<div class="even lg">${pw(LG.map(x=>[x[0],x[0]]),g[0],'libG')}</div><div style="margin-top:12px">${pw(g[1].filter(k=>LIBS[k]&&(k!=='em'||!kid())).map(k=>LK.find(x=>x[0]===k)),o.k,'libK')}</div>`)(LG.find(x=>x[1].includes(o.k))||LG[0])}${o.k==='re'?'':`<h2 class="bh2">How many minutes?</h2><div class="even">${pw(Object.keys(LIBS[o.k]).map(m=>[m,m]),String(o.m),'libM')}</div>`}<p class="mid sm" style="margin:16px 0 4px">${LD[o.k]}</p>
   ${L.map(([w,i])=>{const f=w.blocks.find(b=>b.fmt),ms=miss(w);return`<button class="row" data-a="libGo" data-i="${i}">${thumb(movesOf(w)[0].ex)}<span class="g"><h3>${esc(w.name)}</h3><span class="mid sm">${(a=>a.length>4?a.slice(0,3).join(', ')+` and ${a.length-3} more`:a.join(', '))([...new Set(movesOf(w).map(x=>EX(x.ex).name))])}</span><span class="sm"><b>${w.belt?`${o.m} min on the belt, ${estMin(w)} in all`:`${estMin(w)} min`}</b>${f?`. ${(t=>w.blocks.length>1&&!w.blocks[0].fmt?`Lift, then ${t}`:t[0].toUpperCase()+t.slice(1))({amrap:'as many rounds as you can',emom:'a new move every minute',time:'rounds for time'}[f.fmt])}`:''}${ms.length?`. Needs ${ms.join(' and ')}`:''}${movesOf(w).some(x=>EX(x.ex).adv)?'. Has an advanced move':''}</span></span>${chev}</button>`}).join('')||'<p class="mid" style="margin-top:12px">These all have advanced moves, so they are hidden for under 16s. Try another length.</p>'}</div>`};
@@ -1783,7 +2038,7 @@ const curStep=A=>A.steps[A.cur]||A.steps[A.steps.length-1];
 function mkSteps(blocks,off=0){const o=[];blocks.forEach((b,bi)=>{if(b.fmt){o.push(wodStep(b,bi+off));return}const w=b.items.map(i=>suggest(i.ex,i,b.sets));for(let r=0;r<b.sets;r++)b.items.forEach((it,ii)=>o.push({ex:it.ex,k:EX(it.ex).kind,b:bi+off,i:ii,r:r+1,R:b.sets,n:b.items.length,t:w[ii].v||it.v,v:w[ii].v||it.v,w:w[ii].w,why:w[ii].why,s:0,rest:ii===b.items.length-1?b.rest:EX(it.ex).soft?6:0,done:false}))});return o}
 function startW(w0,ids){unlock();animOn=true;const wA=w0&&adapt(w0),bl=!(ids&&ids.length>1)&&beltOn(wA),w=bl?{...wA,lite:true}:wA,f=wA&&wA!==w0&&(wA.lite||wA.q||feel()?.k==='sore')?feel():null,duo=ids&&ids.length>1?ids:null;
   DB.active={id:uid(),wid:w?w.id:null,name:w?w.name:'Quick workout',pid:w&&w.pid,pi:w&&w.pi,duo,lite:!!(w&&w.lite),start:Date.now(),steps:w?(duo?duoSteps(w.blocks,duo):mkSteps(w.blocks)):[],cur:0,restEnd:0,restTot:0,tm:0,note:'',feel:0,co:w?hfW(w):DB.set.coach,...(bl?{belt:w.belt}:{})};CO=null;
-  if(w&&w.lite)DB.active.steps.forEach(s=>{if(s.items)s.items.forEach(i=>{if(i.w)i.w=downW(EX(i.ex),i.w)});else if(s.w&&(!s.who||s.who===ROOT.cur)){s.w=downW(EX(s.ex),s.w);s.v=s.t=Math.min(s.t,movesOf(w).find(i=>i.ex===s.ex)?.v||s.t);s.why='Lighter today. This will not lower your next suggestion.'}});
+  if(w&&w.lite)DB.active.steps.forEach(s=>{if(s.items)s.items.forEach(i=>{if(i.w)i.w=downW(EX(i.ex),i.w)});else if(s.w&&(!s.who||s.who===ROOT.cur)){s.w=downW(EX(s.ex),s.w);s.v=s.t=Math.min(s.t,movesOf(w).find(i=>i.ex===s.ex)?.v||s.t);s.why='Lighter today. This will not lower your next suggestion.'}else if(!s.w&&(!s.who||s.who===ROOT.cur)){s.v=s.t=Math.min(s.t,movesOf(w).find(i=>i.ex===s.ex)?.v||s.t)}});
   if(w&&!movesOf(w).every(i=>EX(i.ex).soft)){const i=movesOf(w),q=DB.active;let wu=DB.set.warm?phase(i,'warm'):[];if(w.q){wu=wu.slice(0,2);wu.forEach(x=>x.R=wu.length);if(wu[1])wu[1].rest=0}q.steps=[...wu,...q.steps,...(DB.set.cool&&!w.q?phase(i,'cool'):[])]}
   save();sheet=null;rSheet();pages=[];push('session',{cls:'ses'});awake(true);if(w&&cOn())coachGo(),rPage(),paint();if(!w)push('pick',{live:1});const tx=[f&&feelTxt(f),w&&w.hz&&hurtTxt(),wA&&EP[wA.belt]&&!bl&&!duo&&DB.set.ems&&DB.set.bw&&beltNo()&&`No belt today. ${beltNo()}`].filter(Boolean).join(' ');if(tx)toast(tx)}
 const nextI=A=>{for(let i=A.cur+1;i<A.steps.length;i++)if(!A.steps[i].done&&!A.steps[i].skip)return i;return A.steps.findIndex(s=>!s.done&&!s.skip)};
@@ -1997,7 +2252,7 @@ const A={
   saveRoot();save();if(bad!==wrBad&&d.m!=='rep'){ROOT.people.forEach(p=>{if(!raw.some(q=>q[0]===pkey(p.id)))try{localStorage.removeItem(pkey(p.id))}catch(e){}});ROOT=JSON.parse(R1);DB=JSON.parse(D1);raw.forEach(([k,v])=>v&&wr(k,v));save();saveRoot();sheet=null;draw();fullAt=0;toast('Not enough space for this backup, so nothing was changed.');return}theme();sheet=null;draw();toast('Backup restored')},
  wipe:()=>ask(`Erase everything for ${me().name}?`,'Workouts, history, goals, photos and settings go for good. Other people are not touched. Back up first if you might want them.','Erase everything',()=>{phWipe(ROOT.cur);DB=fresh();save();theme();pages=[];draw();toast('Erased')})
 };
-const VER='8.0';
+const VER='8.1';
 /* any failure shows on screen instead of looking like a dead button */
 const oops=e=>{try{toast(`Something went wrong: ${String(e&&e.message||e).slice(0,140)}`);clearTimeout(tT);tT=setTimeout(()=>$('.toast')?.remove(),9000)}catch(_){}};
 addEventListener('unhandledrejection',e=>{if(e.reason&&e.reason.name!=='AbortError')oops(e.reason)});
